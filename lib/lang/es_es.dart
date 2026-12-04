@@ -125,6 +125,7 @@ const Map<String, String> esES = {
   'searchEmpty': 'No se encontraron resultados',
   'searchKeywordsEmpty': 'Las palabras clave no pueden estar vacías',
   'tryOtherKeywords': 'Prueba con otras palabras clave',
+  'searchNoResultTip': 'Prueba con otras palabras clave o revisa la ortografía.',
   'songCount': 'Recuento de canciones',
 
   'original': 'Original',

@@ -125,6 +125,7 @@ const Map<String, String> jaJP = {
   'searchEmpty': '結果が見つかりませんでした',
   'searchKeywordsEmpty': 'キーワードを入力してください',
   'tryOtherKeywords': '他のキーワードでお試しください',
+  'searchNoResultTip': '別のキーワードを試すか、入力内容を確認してください。',
   'songCount': '曲数',
 
   'original': 'オリジナル',

@@ -125,6 +125,7 @@ const Map<String, String> deDE = {
   'searchEmpty': 'Keine Ergebnisse gefunden',
   'searchKeywordsEmpty': 'Suchbegriffe dürfen nicht leer sein',
   'tryOtherKeywords': 'Versuchen Sie andere Suchbegriffe',
+  'searchNoResultTip': 'Versuche andere Stichwörter oder prüfe die Schreibweise.',
   'songCount': 'Titelanzahl',
 
   'original': 'Original',

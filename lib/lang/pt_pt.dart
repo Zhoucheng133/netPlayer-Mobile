@@ -125,6 +125,7 @@ const Map<String, String> ptPT = {
   'searchEmpty': 'Nenhum resultado encontrado',
   'searchKeywordsEmpty': 'As palavras-chave não podem estar vazias',
   'tryOtherKeywords': 'Tente outras palavras-chave',
+  'searchNoResultTip': 'Tente outras palavras-chave ou verifique a ortografia.',
   'songCount': 'Contagem de Músicas',
 
   'original': 'Original',

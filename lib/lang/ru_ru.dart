@@ -125,6 +125,7 @@ const Map<String, String> ruRU = {
   'searchEmpty': 'Результаты не найдены',
   'searchKeywordsEmpty': 'Ключевые слова не могут быть пустыми',
   'tryOtherKeywords': 'Попробуйте другие ключевые слова',
+  'searchNoResultTip': 'Попробуйте другие ключевые слова или проверьте написание.',
   'songCount': 'Количество песен',
 
   'original': 'Оригинал',

@@ -125,6 +125,7 @@ const Map<String, String> zhTW = {
   'searchEmpty': '沒有找到結果',
   'searchKeywordsEmpty': '搜尋關鍵字不能為空',
   'tryOtherKeywords': '請嘗試其他關鍵字',
+  'searchNoResultTip': '換個關鍵字試試，或檢查拼寫是否正確。',
   'songCount': '歌曲數量',
 
   'original': '原始',

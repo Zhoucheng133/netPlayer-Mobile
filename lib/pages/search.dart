@@ -9,7 +9,6 @@ import 'package:netplayer_mobile/pages/components/multi_option.dart';
 import 'package:netplayer_mobile/pages/components/search_box.dart';
 import 'package:netplayer_mobile/pages/components/song_item.dart';
 import 'package:netplayer_mobile/pages/components/title_area.dart';
-import 'package:netplayer_mobile/variables/dialog_var.dart';
 import 'package:netplayer_mobile/variables/settings_var.dart';
 
 class Search extends StatefulWidget {
@@ -25,7 +24,7 @@ class _SearchState extends State<Search> {
   FocusNode focus=FocusNode();
   ScrollController controller=ScrollController();
   bool showAppbarTitle=false;
-  final DialogVar d=Get.find();
+  bool hasSearched=false;
 
   @override
   void dispose(){
@@ -53,23 +52,30 @@ class _SearchState extends State<Search> {
 
   Future<void> searchHandler(BuildContext context) async {
     if(textController.text.isEmpty){
+      if(hasSearched){
+        setState(() {
+          hasSearched=false;
+          ls={
+            "songs": [],
+            "albums": [],
+            "artists": []
+          };
+        });
+      }
       return;
     }
     Map data=await Operations().search(textController.text, context);
-    if(data['songs'].isEmpty && data['albums'].isEmpty && data['artists'].isEmpty){
-      if(context.mounted){
-        d.showOkDialog(
-          context: context,
-          okText: "ok".tr,
-          title: "searchEmpty".tr,
-          content: "tryOtherKeywords".tr
-        );
-      }
-    }else{
-      setState(() {
-        ls=data;
-      });
+    if(!mounted){
+      return;
     }
+    // 搜索失败时保留上一次结果，避免误显示“无结果”占位。
+    if(data['songs']==null || data['albums']==null || data['artists']==null){
+      return;
+    }
+    setState(() {
+      ls=data;
+      hasSearched=true;
+    });
   }
 
   @override
@@ -83,6 +89,19 @@ class _SearchState extends State<Search> {
       }else{
         setState(() {
           showAppbarTitle=false;
+        });
+      }
+    });
+    // 清空输入框时回到“等待搜索”的占位状态。
+    textController.addListener((){
+      if(textController.text.isEmpty && hasSearched){
+        setState(() {
+          hasSearched=false;
+          ls={
+            "songs": [],
+            "albums": [],
+            "artists": []
+          };
         });
       }
     });
@@ -146,11 +165,13 @@ class _SearchState extends State<Search> {
                           ),
                         ),
                       ),
-                      (mode=='song' ? ls['songs'] : mode=='album' ? ls['albums'] : ls['artists']).isEmpty && textController.text.isNotEmpty ? SliverFillRemaining(
+                      (mode=='song' ? ls['songs'] : mode=='album' ? ls['albums'] : ls['artists']).isEmpty ? SliverFillRemaining(
                         hasScrollBody: false,
                         child: Container(
                           color: s.darkMode.value ? s.bgColor2 : Colors.white,
-                          child: Empty()
+                          child: hasSearched ? SearchPlaceholder(
+                            keyword: textController.text,
+                          ) : const SizedBox.shrink(),
                         )
                       ) : mode=='song' ? SliverList.builder(
                         itemCount: ls['songs'].length,
@@ -167,12 +188,6 @@ class _SearchState extends State<Search> {
                         itemBuilder: (context, index){
                           return ArtistItem(index: index, item: ls['artists'][index]);
                         }
-                      ),
-                      SliverFillRemaining(
-                        hasScrollBody: false,
-                        child: Container(
-                          color: s.darkMode.value ? s.bgColor2 : Colors.white,
-                        ),
                       ),
                     ],
                   ),

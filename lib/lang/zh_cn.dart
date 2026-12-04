@@ -125,6 +125,7 @@ const Map<String, String> zhCN={
   'searchEmpty': '没有找到结果',
   'searchKeywordsEmpty': '搜索关键字不能为空',
   'tryOtherKeywords': '请尝试其他关键词',
+  'searchNoResultTip': '换个关键词试试，或检查拼写是否正确。',
   'songCount': '歌曲数量',
 
   'original': '原始',

@@ -125,6 +125,7 @@ const Map<String, String> enUS = {
   'searchEmpty': 'No results found',
   'searchKeywordsEmpty': 'Keywords cannot be empty',
   'tryOtherKeywords': 'Try other keywords',
+  'searchNoResultTip': 'Try other keywords or check your spelling.',
   'songCount': 'Song Count',
 
   'original': 'Original',

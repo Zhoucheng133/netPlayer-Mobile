@@ -125,6 +125,7 @@ const Map<String, String> frFR = {
   'searchEmpty': 'Aucun résultat trouvé',
   'searchKeywordsEmpty': 'Les mots-clés ne peuvent pas être vides',
   'tryOtherKeywords': 'Essayez d’autres mots-clés',
+  'searchNoResultTip': 'Essayez d’autres mots-clés ou vérifiez l’orthographe.',
   'songCount': 'Nombre de chansons',
 
   'original': 'Original',

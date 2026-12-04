@@ -29,6 +29,7 @@ class _SearchInState extends State<SearchIn> {
 
   @override
   void dispose(){
+    textController.removeListener(_onQueryChanged);
     controller.dispose();
     focus.dispose();
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -57,58 +58,41 @@ class _SearchInState extends State<SearchIn> {
         });
       }
     });
+    textController.addListener(_onQueryChanged);
+    // 进入页面时展示完整列表，而不是空白。
+    _applyFilter();
+  }
+
+  void _onQueryChanged(){
+    setState(_applyFilter);
   }
 
   List filtered=[];
 
-  void searchHandler(){
-    if(widget.mode=='song'){
-      setState(() {
-        filtered = widget.ls
-        .asMap()
-        .entries
-        .where((entry){
-          final text = textController.text.toLowerCase();
-          final title = entry.value['title']?.toLowerCase() ?? '';
-          final artist = entry.value['artist']?.toLowerCase() ?? '';
-          return title.contains(text) || artist.contains(text);
-        })
-        .map((entry) => {
-          'index': entry.key,
-          'item': entry.value,
-        })
-        .toList();
-      });
-    }else if(widget.mode=='artist'){
-      setState(() {
-        filtered = widget.ls
-        .asMap()
-        .entries
-        .where((entry){
-          final text = textController.text.toLowerCase();
+  /// 根据当前关键字过滤 [widget.ls]，结果保留原始下标以便选中逻辑正确。
+  void _applyFilter(){
+    final text = textController.text.toLowerCase();
+    filtered = widget.ls
+      .asMap()
+      .entries
+      .where((entry){
+        if(widget.mode=='artist'){
           final name = entry.value['name']?.toLowerCase() ?? '';
           return name.contains(text);
-        }).map((entry) => {
-          'index': entry.key,
-          'item': entry.value,
-        }).toList();
-      });
-    }else if(widget.mode=='album'){
-      setState(() {
-        filtered = widget.ls
-        .asMap()
-        .entries
-        .where((entry){
-          final text = textController.text.toLowerCase();
-          final title = entry.value['title']?.toLowerCase() ?? '';
-          final artist = entry.value['artist']?.toLowerCase() ?? '';
-          return title.contains(text) || artist.contains(text);
-        }).map((entry) => {
-          'index': entry.key,
-          'item': entry.value,
-        }).toList();
-      });
-    }
+        }
+        final title = entry.value['title']?.toLowerCase() ?? '';
+        final artist = entry.value['artist']?.toLowerCase() ?? '';
+        return title.contains(text) || artist.contains(text);
+      })
+      .map((entry) => {
+        'index': entry.key,
+        'item': entry.value,
+      })
+      .toList();
+  }
+
+  void searchHandler(){
+    setState(_applyFilter);
   }
 
   @override
@@ -162,11 +146,13 @@ class _SearchInState extends State<SearchIn> {
                   ),
                 ),
               ),
-              (filtered.isEmpty && textController.text.isNotEmpty) ? SliverFillRemaining(
+              filtered.isEmpty ? SliverFillRemaining(
                 hasScrollBody: false,
                 child: Container(
                   color: s.darkMode.value ? s.bgColor2 : Colors.white,
-                  child: Empty()
+                  child: textController.text.trim().isNotEmpty ? SearchPlaceholder(
+                    keyword: textController.text,
+                  ) : const SizedBox.shrink(),
                 )
               ) : widget.mode=='song' ? SliverList.builder(
                 itemCount: filtered.length,
@@ -192,12 +178,6 @@ class _SearchInState extends State<SearchIn> {
                   final data = filtered[index];
                   return ArtistItem(index: data['index'], item: data['item']);
                 }
-              ),
-              SliverFillRemaining(
-                hasScrollBody: false,
-                child: Container(
-                  color: s.darkMode.value ? s.bgColor2 : Colors.white,
-                ),
               ),
             ],
           ),

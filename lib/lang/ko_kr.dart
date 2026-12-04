@@ -125,6 +125,7 @@ const Map<String, String> koKR = {
   'searchEmpty': '검색결과가 없습니다',
   'searchKeywordsEmpty': '검색어를 입력하세요',
   'tryOtherKeywords': '다른 검색어를 시도해보세요',
+  'searchNoResultTip': '다른 검색어를 시도하거나 철자를 확인해 보세요.',
   'songCount': '곡 수',
 
   'original': '원본',
