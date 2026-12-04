@@ -79,41 +79,6 @@ class MainTranslations extends Translations {
 class _MainAppState extends State<MainApp> {
 
   final SettingsVar s=Get.find();
-  
-  bool? phoneLike;
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-
-    final size = MediaQuery.sizeOf(context);
-    final shortestSide = size.shortestSide;
-
-    final isPhoneLike = shortestSide < 600;
-
-    if (phoneLike != isPhoneLike) {
-      phoneLike = isPhoneLike;
-      applyOrientation(isPhoneLike);
-    }
-  }
-
-  Future<void> applyOrientation(bool isPhoneLike) async {
-    try{
-      if(phoneLike==true){
-        await SystemChrome.setPreferredOrientations([
-          DeviceOrientation.portraitUp,
-          DeviceOrientation.portraitDown,
-        ]);
-      }else if(Platform.isAndroid){
-        await SystemChrome.setPreferredOrientations([
-          DeviceOrientation.portraitUp,
-          DeviceOrientation.portraitDown,
-          DeviceOrientation.landscapeLeft,
-          DeviceOrientation.landscapeRight
-        ]);
-      }
-    }catch(_){}
-  }
 
   @override
   Widget build(BuildContext context) {
