@@ -34,6 +34,7 @@ class _PlayingState extends State<Playing> with SingleTickerProviderStateMixin {
   final DialogVar d=Get.find();
   final Operations operations=Operations();
   final DownloadVar downloadVar=Get.find();
+  final SettingsVar s=Get.find();
 
   bool isLoved(){
     for (var val in l.lovedSongs) {
@@ -164,8 +165,6 @@ class _PlayingState extends State<Playing> with SingleTickerProviderStateMixin {
     }
   }
 
-  SettingsVar s=Get.find();
-
   void wakeLockHandler(){
     if(s.wakeLockLyric.value){
       if(showlyric){
@@ -270,7 +269,7 @@ class _PlayingState extends State<Playing> with SingleTickerProviderStateMixin {
                                           style: TextStyle(
                                             fontSize: p.fontSize.value.toDouble(),
                                             height: 2.5,
-                                            color: playedLyric(0) ? Colors.blue:Colors.grey[400],
+                                            color: playedLyric(0) ? s.themeAccentColor : Colors.grey[400],
                                             fontWeight: playedLyric(0) ? FontWeight.bold: FontWeight.normal,
                                           ),
                                         ),
@@ -296,7 +295,7 @@ class _PlayingState extends State<Playing> with SingleTickerProviderStateMixin {
                                                         textAlign: TextAlign.center,
                                                         style: TextStyle(
                                                           fontSize: p.fontSize.value.toDouble(),
-                                                          color: playedLyric(index) ? Colors.blue:Colors.grey[400],
+                                                          color: playedLyric(index) ? s.themeAccentColor : Colors.grey[400],
                                                           fontWeight: playedLyric(index) ? FontWeight.bold: FontWeight.normal,
                                                         ),
                                                       ),
@@ -305,7 +304,7 @@ class _PlayingState extends State<Playing> with SingleTickerProviderStateMixin {
                                                         textAlign: TextAlign.center,
                                                         style: TextStyle(
                                                           fontSize: p.fontSize.value.toDouble() * 0.85,
-                                                          color: playedLyric(index) ? Colors.blue:Colors.grey[400],
+                                                          color: playedLyric(index) ? s.themeAccentColor : Colors.grey[400],
                                                           fontWeight: playedLyric(index) ? FontWeight.bold: FontWeight.normal,
                                                         ),
                                                       ),

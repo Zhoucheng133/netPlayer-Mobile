@@ -19,6 +19,7 @@ class RemoteRegister extends StatefulWidget {
 class _RemoteRegisterState extends State<RemoteRegister> {
 
   final DialogVar d=Get.find();
+  final SettingsVar s=Get.find();
 
   Future<void> connect(BuildContext context) async {
     urlFocus.unfocus();
@@ -71,8 +72,6 @@ class _RemoteRegisterState extends State<RemoteRegister> {
     super.dispose();
     urlFocus.dispose();
   }
-
-  SettingsVar s=Get.find();
 
   @override
   Widget build(BuildContext context) {
@@ -157,7 +156,7 @@ class _RemoteRegisterState extends State<RemoteRegister> {
               ),
               const SizedBox(width: 10,),
               Material(
-                color: Colors.blue,
+                color: s.themeAccentColor,
                 borderRadius: BorderRadius.circular(10),
                 clipBehavior: Clip.antiAlias,
                 child: InkWell(

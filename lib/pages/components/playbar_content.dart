@@ -44,7 +44,7 @@ class _PlaybarContentState extends State<PlaybarContent> {
                 child: Container(
                   height: PageStatic().playbarHeight.toDouble()+MediaQuery.of(context).padding.bottom,
                   width: MediaQuery.of(context).size.width*(p.nowPlay['duration']==0 ? 0.0 : (p.nowPlay['duration']==0 ? 0.0 : (p.playProgress.value / 1000 / p.nowPlay["duration"]).clamp(0.0, 1.0))),
-                  color: s.darkMode.value ? s.bgColor3 : Colors.blue[50]!.withAlpha(170),
+                  color: s.darkMode.value ? s.bgColor3 : s.themeAccentColor.withValues(alpha: 0.12),
                 )
               ) : Container(),
             ),

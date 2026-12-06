@@ -49,7 +49,7 @@ class _MenuItemState extends State<MenuItem> {
               width: 30,
               height: 4,
               decoration: BoxDecoration(
-                color: Colors.blue,
+                color: s.themeAccentColor,
                 borderRadius: BorderRadius.circular(2)
               ),
             ),

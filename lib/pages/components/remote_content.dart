@@ -221,7 +221,7 @@ class _RemoteContentState extends State<RemoteContent> {
                               //   style: TextStyle(
                               //     fontSize: 18,
                               //     height: 2.5,
-                              //     color: playedLyric(index) ? Colors.blue:Colors.grey[400],
+                              //     color: playedLyric(index) ? s.themeAccentColor:Colors.grey[400],
                               //     fontWeight: playedLyric(index) ? FontWeight.bold: FontWeight.normal,
                               //   ),
                               // ),
@@ -236,7 +236,7 @@ class _RemoteContentState extends State<RemoteContent> {
                                       textAlign: TextAlign.center,
                                       style: TextStyle(
                                         fontSize: 17,
-                                        color: playedLyric(index) ? Colors.blue:Colors.grey[400],
+                                        color: playedLyric(index) ? s.themeAccentColor : Colors.grey[400],
                                         fontWeight: playedLyric(index) ? FontWeight.bold: FontWeight.normal,
                                       ),
                                     ),
@@ -245,7 +245,7 @@ class _RemoteContentState extends State<RemoteContent> {
                                       textAlign: TextAlign.center,
                                       style: TextStyle(
                                         fontSize: 17*0.85,
-                                        color: playedLyric(index) ? Colors.blue:Colors.grey[400],
+                                        color: playedLyric(index) ? s.themeAccentColor : Colors.grey[400],
                                         fontWeight: playedLyric(index) ? FontWeight.bold: FontWeight.normal,
                                       ),
                                     ),

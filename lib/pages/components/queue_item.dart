@@ -42,9 +42,9 @@ class _QueueItemState extends State<QueueItem> {
                 width: 30,
                 child: Center(
                   child: Obx(()=>
-                    playing() ? const Icon(
+                    playing() ? Icon(
                       Icons.play_arrow_rounded,
-                      color: Colors.blue,
+                      color: s.themeAccentColor,
                     ) : Text((widget.index+1).toString())
                   )
                 ),
@@ -62,7 +62,7 @@ class _QueueItemState extends State<QueueItem> {
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: playing() ? FontWeight.bold : FontWeight.normal,
-                          color: playing() ? Colors.blue : s.darkMode.value ? Colors.white : Colors.black
+                          color: playing() ? s.themeAccentColor : s.darkMode.value ? Colors.white : Colors.black
                         ),
                       ),
                       Text(
@@ -70,7 +70,7 @@ class _QueueItemState extends State<QueueItem> {
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           fontSize: 12,
-                          color: playing() ? Colors.blue : Colors.grey[400]
+                          color: playing() ? s.themeAccentColor : Colors.grey[400]
                         ),
                       )
                     ],

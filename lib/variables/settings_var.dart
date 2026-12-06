@@ -120,6 +120,32 @@ class SettingsVar extends GetxController{
     );
   }
 
+  Color get themeAccentColor {
+    final base = currentThemeColor.preview;
+    if (darkMode.value) {
+      return switch (themeColor.value) {
+        'zinc' => const Color(0xFFD4D4D8),
+        'yellow' => const Color(0xFFFDE68A),
+        _ => Color.lerp(base, Colors.white, 0.25)!,
+      };
+    }
+    return switch (themeColor.value) {
+      'yellow' => const Color(0xFFB45309),
+      _ => base,
+    };
+  }
+
+  Color get themeAccentBgColor {
+    final base = currentThemeColor.preview;
+    if (darkMode.value) {
+      return Color.alphaBlend(base.withValues(alpha: 0.22), bgColor1);
+    }
+    return switch (themeColor.value) {
+      'yellow' => const Color(0xFFFEF9C3),
+      _ => base.withValues(alpha: 0.10),
+    };
+  }
+
   FColors get foruiColors {
     final dark = darkMode.value;
     switch (themeColor.value) {

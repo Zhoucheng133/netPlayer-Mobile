@@ -398,9 +398,9 @@ class _SongItemState extends State<SongItem> {
                             s.selectList.remove(widget.item['id']);
                           }
                         }
-                      ) : playing() ? const Icon(
+                      ) : playing() ? Icon(
                         Icons.play_arrow_rounded,
-                        color: Colors.blue,
+                        color: s.themeAccentColor,
                       ) : Text((widget.index+1).toString())
                     )
                   ),
@@ -418,7 +418,7 @@ class _SongItemState extends State<SongItem> {
                           style: TextStyle(
                             fontSize: 16,
                             fontWeight: playing() ? FontWeight.bold : FontWeight.normal,
-                            color: playing() ? Colors.blue : s.darkMode.value ? Colors.white : Colors.black
+                            color: playing() ? s.themeAccentColor : s.darkMode.value ? Colors.white : Colors.black
                           ),
                         ),
                         Row(
@@ -448,17 +448,17 @@ class _SongItemState extends State<SongItem> {
                                   SizedBox(
                                     width: 10,
                                     height: 10,
-                                    child: const CircularProgressIndicator(
+                                    child: CircularProgressIndicator(
                                       strokeWidth: 1,
-                                      color: Colors.blue,
+                                      color: s.themeAccentColor,
                                     ),
                                   ),
                                   const SizedBox(width: 5,),
                                   Text(
                                     percent(),
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       fontSize: 12,
-                                      color: Colors.blue
+                                      color: s.themeAccentColor
                                     ),
                                   ),
                                 ],
@@ -470,7 +470,7 @@ class _SongItemState extends State<SongItem> {
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
                                   fontSize: 12,
-                                  color: playing() ? Colors.blue : Colors.grey[400]
+                                  color: playing() ? s.themeAccentColor : Colors.grey[400]
                                 ),
                               ),
                             ),
@@ -486,7 +486,7 @@ class _SongItemState extends State<SongItem> {
                   icon: Obx(()=>
                     Icon(
                       Icons.more_vert_rounded,
-                      color: s.darkMode.value ? playing() ? Colors.blue : Colors.white : playing() ? Colors.blue : Colors.black,
+                      color: s.darkMode.value ? (playing() ? s.themeAccentColor : Colors.white) : (playing() ? s.themeAccentColor : Colors.black),
                       size: 20,
                     ),
                   ),

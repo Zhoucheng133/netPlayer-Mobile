@@ -195,15 +195,51 @@ class _IndexContentState extends State<IndexContent> {
                               scrollDirection: Axis.horizontal,
                               children: [
                                 const SizedBox(width: 20,),
-                                IndexPinItem(icon: Icons.queue_music_rounded, label: 'allSongs'.tr, bgColor: s.darkMode.value ? s.bgColor1 : Colors.blue[50]!, contentColor: Colors.blue, func: ()=>Get.toNamed("/all", id: 1),),
+                                IndexPinItem(
+                                  icon: Icons.queue_music_rounded,
+                                  label: 'allSongs'.tr,
+                                  bgColor: s.themeAccentBgColor,
+                                  contentColor: s.themeAccentColor,
+                                  func: ()=>Get.toNamed("/all", id: 1),
+                                ),
                                 const SizedBox(width: 10,),
-                                IndexPinItem(icon: Icons.favorite_rounded, label: 'loved'.tr, bgColor: s.darkMode.value ? s.bgColor1 : Colors.red[50]!, contentColor: Colors.red, func: ()=>Get.toNamed("/loved", id: 1),),
+                                IndexPinItem(
+                                  icon: Icons.favorite_rounded,
+                                  label: 'loved'.tr,
+                                  bgColor: s.darkMode.value
+                                      ? (s.themeColor.value == 'red'
+                                          ? Color.alphaBlend(const Color(0xFFBE123C).withValues(alpha: 0.25), s.bgColor1)
+                                          : Color.alphaBlend(Colors.red.withValues(alpha: 0.20), s.bgColor1))
+                                      : (s.themeColor.value == 'red' ? const Color(0xFFFFE4E6) : Colors.red[50]!),
+                                  contentColor: s.themeColor.value == 'red'
+                                      ? (s.darkMode.value ? const Color(0xFFFDA4AF) : const Color(0xFFBE123C))
+                                      : (s.darkMode.value ? const Color(0xFFFCA5A5) : Colors.red),
+                                  func: ()=>Get.toNamed("/loved", id: 1),
+                                ),
                                 const SizedBox(width: 10,),
-                                IndexPinItem(icon: Icons.download_rounded, label: 'downloaded'.tr, bgColor: s.darkMode.value ? s.bgColor1 : Colors.blue[50]!, contentColor: Colors.blue, func: ()=>Get.toNamed('/download', id: 1),),
+                                IndexPinItem(
+                                  icon: Icons.download_rounded,
+                                  label: 'downloaded'.tr,
+                                  bgColor: s.themeAccentBgColor,
+                                  contentColor: s.themeAccentColor,
+                                  func: ()=>Get.toNamed('/download', id: 1),
+                                ),
                                 const SizedBox(width: 10,),
-                                IndexPinItem(icon: Icons.mic_rounded, label: 'artists'.tr, bgColor: s.darkMode.value ? s.bgColor1 : Colors.blue[50]!, contentColor: Colors.blue, func: ()=>Get.toNamed('/artists', id: 1),),
+                                IndexPinItem(
+                                  icon: Icons.mic_rounded,
+                                  label: 'artists'.tr,
+                                  bgColor: s.themeAccentBgColor,
+                                  contentColor: s.themeAccentColor,
+                                  func: ()=>Get.toNamed('/artists', id: 1),
+                                ),
                                 const SizedBox(width: 10,),
-                                IndexPinItem(icon: Icons.album_rounded, label: 'albums'.tr, bgColor: s.darkMode.value ? s.bgColor1 : Colors.blue[50]!, contentColor: Colors.blue, func: ()=>Get.toNamed('/albums', id: 1),),
+                                IndexPinItem(
+                                  icon: Icons.album_rounded,
+                                  label: 'albums'.tr,
+                                  bgColor: s.themeAccentBgColor,
+                                  contentColor: s.themeAccentColor,
+                                  func: ()=>Get.toNamed('/albums', id: 1),
+                                ),
                                 const SizedBox(width: 20,),
                               ],
                             ),

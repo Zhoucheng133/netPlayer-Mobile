@@ -87,7 +87,7 @@ class _RemoteState extends State<Remote> {
                 child: isLoading ? Center(
                   key: const Key("loading"),
                   child: LoadingAnimationWidget.beat(
-                    color: Colors.blue, 
+                    color: s.themeAccentColor, 
                     size: 30
                   ),
                 ) : r.isRegister.value ? const RemoteContent(key: Key('content'),) : const RemoteRegister(key: Key('register'),)

@@ -296,7 +296,7 @@ class _MainViewState extends State<MainView> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 LoadingAnimationWidget.beat(
-                  color: Colors.blue, 
+                  color: s.themeAccentColor, 
                   size: 30
                 ),
                 const SizedBox(height: 10,),

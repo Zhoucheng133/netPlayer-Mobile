@@ -21,6 +21,7 @@ class _LoginState extends State<Login> {
   final UserVar u = Get.find();
   Account account=Account();
   final DialogVar d=Get.find();
+  final SettingsVar s=Get.find();
 
   var urlInput=TextEditingController();
   var usernameInput=TextEditingController();
@@ -112,8 +113,6 @@ class _LoginState extends State<Login> {
       });
     }
   }
-
-  SettingsVar s=Get.find();
 
   @override
   Widget build(BuildContext context) {
@@ -309,7 +308,7 @@ class _LoginState extends State<Login> {
                     children: [
                       Expanded(child: Container()),
                       Material(
-                        color: loading ? Colors.blue.withAlpha(100) : Colors.blue,
+                        color: loading ? s.themeAccentColor.withAlpha(100) : s.themeAccentColor,
                         borderRadius: BorderRadius.circular(10),
                         clipBehavior: Clip.antiAlias,
                         child: InkWell(
