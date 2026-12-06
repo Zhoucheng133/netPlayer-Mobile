@@ -39,6 +39,7 @@ Future<void> main() async {
   SharedPreferences prefs = await SharedPreferences.getInstance();
   final darkMode=prefs.getBool("darkMode");
   final autoDark=prefs.getBool("autoDark");
+  final themeColor=prefs.getString("themeColor");
   final p=Get.put(PlayerVar());
   final SettingsVar s=Get.put(SettingsVar());
   Get.put(DialogVar());
@@ -48,7 +49,7 @@ Future<void> main() async {
   await p.initPlayer();
   final DownloadVar downloadVar = Get.put(DownloadVar());
   downloadVar.getDownloadList();
-  s.initDark(autoDark, darkMode);
+  s.initDark(autoDark, darkMode, theme: themeColor);
   await s.initLang();
   runApp(const MainApp());
 }
@@ -93,8 +94,10 @@ class _MainAppState extends State<MainApp> {
     final Brightness brightness = MediaQuery.of(context).platformBrightness;
     s.autoDarkMode(brightness == Brightness.dark);
 
-    return Obx(()=>
-      GetMaterialApp(
+    return Obx((){
+      final foruiColors = s.foruiColors;
+      final seedColor = s.currentThemeColor.preview;
+      return GetMaterialApp(
         debugShowCheckedModeBanner: false,
         localizationsDelegates: const [
           GlobalMaterialLocalizations.delegate,
@@ -107,7 +110,7 @@ class _MainAppState extends State<MainApp> {
         fallbackLocale: supportedLocales[0].locale,
         builder: (context, child)=>FTheme(
           data: FThemeData(
-            colors: s.darkMode.value ? FThemes.zinc.dark.colors : FThemes.zinc.light.colors,
+            colors: foruiColors,
             typography: FTypography(
               defaultFontFamily: "PuHui"
             ) 
@@ -124,7 +127,7 @@ class _MainAppState extends State<MainApp> {
           brightness: s.darkMode.value ? Brightness.dark : Brightness.light,
           fontFamily: 'PuHui', 
           colorScheme: ColorScheme.fromSeed(
-            seedColor: Colors.blue,
+            seedColor: seedColor,
             brightness: s.darkMode.value ? Brightness.dark : Brightness.light,
           ),
           textTheme: s.darkMode.value ? ThemeData.dark().textTheme.apply(
@@ -143,7 +146,7 @@ class _MainAppState extends State<MainApp> {
           highlightColor: s.darkMode.value ? null : Colors.transparent,
         ),
         home: const MainView()
-      )
-    );
+      );
+    });
   }
 }

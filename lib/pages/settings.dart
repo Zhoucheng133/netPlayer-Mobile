@@ -158,6 +158,71 @@ class _SettingsState extends State<Settings> {
     return 'background'.tr;
   }
 
+  Future<void> showThemeColorDialog(BuildContext context) async {
+    final tmp = s.themeColor.value;
+    await d.showOkCancelDialogRaw(
+      context: context,
+      title: 'themeColor'.tr,
+      child: Obx(() => ConstrainedBox(
+        constraints: const BoxConstraints(maxHeight: 360),
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: themeColorOptions.map((option) {
+              final selected = s.themeColor.value == option.key;
+              return Padding(
+                padding: const EdgeInsets.symmetric(vertical: 4),
+                child: GestureDetector(
+                  onTap: () => s.themeColor.value = option.key,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(
+                        color: selected ? option.preview : Colors.transparent,
+                        width: 1.5,
+                      ),
+                      color: selected ? option.preview.withValues(alpha: 0.08) : Colors.transparent,
+                    ),
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 22,
+                          height: 22,
+                          decoration: BoxDecoration(
+                            color: option.preview,
+                            shape: BoxShape.circle,
+                            border: Border.all(color: Colors.black12),
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Text(
+                            option.nameKey.tr,
+                            style: const TextStyle(fontSize: 15),
+                          ),
+                        ),
+                        if (selected)
+                          Icon(Icons.check, size: 18, color: option.preview),
+                      ],
+                    ),
+                  ),
+                ),
+              );
+            }).toList(),
+          ),
+        ),
+      )),
+      okHandler: () async {
+        prefs.setString('themeColor', s.themeColor.value);
+      },
+      cancelHandler: () {
+        s.themeColor.value = tmp;
+      },
+      okText: 'ok'.tr,
+    );
+  }
+
   Future<void> showDarkModeDialog(BuildContext context) async {
 
     bool tmpDarkMode=s.darkMode.value;
@@ -505,6 +570,19 @@ class _SettingsState extends State<Settings> {
                               subtitle: Obx(()=>
                                 Text(
                                   s.autoDark.value ? 'auto'.tr : s.darkMode.value ? 'enable'.tr : 'disable'.tr,
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    color: Colors.grey[400]
+                                  ),
+                                )
+                              ),
+                            ),
+                            FTile(
+                              onPress: ()=>showThemeColorDialog(context),
+                              title: Text('themeColor'.tr),
+                              subtitle: Obx(()=>
+                                Text(
+                                  s.currentThemeColor.nameKey.tr,
                                   style: TextStyle(
                                     fontSize: 12,
                                     color: Colors.grey[400]

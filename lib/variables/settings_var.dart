@@ -6,6 +6,28 @@ import 'package:get/get.dart';
 import 'package:netplayer_mobile/variables/dialog_var.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+class ThemeColorOption {
+  final String key;
+  final String nameKey;
+  final Color preview;
+
+  const ThemeColorOption({
+    required this.key,
+    required this.nameKey,
+    required this.preview,
+  });
+}
+
+final List<ThemeColorOption> themeColorOptions = [
+  const ThemeColorOption(key: 'zinc', nameKey: 'themeZinc', preview: Color(0xFF18181B)),
+  const ThemeColorOption(key: 'red', nameKey: 'themeRed', preview: Color(0xFFDC2626)),
+  const ThemeColorOption(key: 'orange', nameKey: 'themeOrange', preview: Color(0xFFEA580C)),
+  const ThemeColorOption(key: 'green', nameKey: 'themeGreen', preview: Color(0xFF16A34A)),
+  const ThemeColorOption(key: 'blue', nameKey: 'themeBlue', preview: Color(0xFF2563EB)),
+  const ThemeColorOption(key: 'yellow', nameKey: 'themeYellow', preview: Color(0xFFFACC15)),
+  const ThemeColorOption(key: 'violet', nameKey: 'themeViolet', preview: Color(0xFF7C3AED)),
+];
+
 class CustomQuality{
   bool cellularOnly=false;
   int quality=0;
@@ -68,13 +90,55 @@ class SettingsVar extends GetxController{
 
   RxBool darkMode=false.obs;
   RxBool autoDark=true.obs;
+  RxString themeColor='zinc'.obs;
 
   RxBool selectMode=false.obs;
   RxList<String> selectList=RxList<String>([]);
 
-  void initDark(bool? auto, bool? mode){
+  void initDark(bool? auto, bool? mode, {String? theme}){
     autoDark.value=auto??true;
     darkMode.value=mode??false;
+    final normalizedTheme = switch (theme) {
+      'slate' => 'zinc',
+      'rose' => 'red',
+      _ => theme,
+    };
+    if (normalizedTheme != null && themeColorOptions.any((item) => item.key == normalizedTheme)) {
+      themeColor.value = normalizedTheme;
+    }
+  }
+
+  ThemeColorOption get currentThemeColor {
+    final key = switch (themeColor.value) {
+      'slate' => 'zinc',
+      'rose' => 'red',
+      _ => themeColor.value,
+    };
+    return themeColorOptions.firstWhere(
+      (item) => item.key == key,
+      orElse: () => themeColorOptions.first,
+    );
+  }
+
+  FColors get foruiColors {
+    final dark = darkMode.value;
+    switch (themeColor.value) {
+      case 'red':
+        return dark ? FThemes.red.dark.colors : FThemes.red.light.colors;
+      case 'orange':
+        return dark ? FThemes.orange.dark.colors : FThemes.orange.light.colors;
+      case 'green':
+        return dark ? FThemes.green.dark.colors : FThemes.green.light.colors;
+      case 'blue':
+        return dark ? FThemes.blue.dark.colors : FThemes.blue.light.colors;
+      case 'yellow':
+        return dark ? FThemes.yellow.dark.colors : FThemes.yellow.light.colors;
+      case 'violet':
+        return dark ? FThemes.violet.dark.colors : FThemes.violet.light.colors;
+      case 'zinc':
+      default:
+        return dark ? FThemes.zinc.dark.colors : FThemes.zinc.light.colors;
+    }
   }
 
   void autoDarkMode(bool dark){
