@@ -118,6 +118,7 @@ class _MainAppState extends State<MainApp> {
         theme: playerTheme(
           s.darkMode.value ? Brightness.dark : Brightness.light,
           seedColor,
+          accentColor: s.themeAccentColor,
         ),
         home: const MainView(),
       );

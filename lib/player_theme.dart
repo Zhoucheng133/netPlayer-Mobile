@@ -1,12 +1,29 @@
 import 'package:flutter/material.dart';
 
-ThemeData playerTheme(Brightness brightness, Color seedColor) {
+ThemeData playerTheme(
+  Brightness brightness,
+  Color seedColor, {
+  Color? accentColor,
+}) {
   final night = brightness == Brightness.dark;
+  final accent = accentColor ?? seedColor;
+  final onAccent = ThemeData.estimateBrightnessForColor(accent) == Brightness.dark
+      ? Colors.white
+      : const Color(0xff222433);
+  final surface = night ? const Color(0xff202127) : Colors.white;
+  final onSurface = night ? const Color(0xfffafaff) : const Color(0xff222433);
   final colors = ColorScheme.fromSeed(
     seedColor: seedColor,
     brightness: brightness,
-    surface: night ? const Color(0xff202127) : Colors.white,
-    onSurface: night ? const Color(0xfffafaff) : const Color(0xff222433),
+    primary: accent,
+    onPrimary: onAccent,
+    primaryContainer: Color.alphaBlend(
+      accent.withValues(alpha: night ? 0.24 : 0.12),
+      surface,
+    ),
+    onPrimaryContainer: accent,
+    surface: surface,
+    onSurface: onSurface,
   );
   final shape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(10));
   return ThemeData(
@@ -22,10 +39,33 @@ ThemeData playerTheme(Brightness brightness, Color seedColor) {
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
+        backgroundColor: accent,
+        foregroundColor: onAccent,
         minimumSize: const Size(40, 42),
         padding: const EdgeInsets.symmetric(horizontal: 18),
         shape: shape,
       ),
+    ),
+    switchTheme: SwitchThemeData(
+      trackColor: WidgetStateProperty.resolveWith((states) {
+        if (states.contains(WidgetState.disabled)) {
+          return night ? Colors.white12 : Colors.black12;
+        }
+        if (states.contains(WidgetState.selected)) {
+          return accent;
+        }
+        return night ? const Color(0xff3a3b42) : const Color(0xffe3e5ec);
+      }),
+      thumbColor: WidgetStateProperty.resolveWith((states) {
+        if (states.contains(WidgetState.disabled)) {
+          return night ? Colors.white38 : Colors.black26;
+        }
+        if (states.contains(WidgetState.selected)) {
+          return onAccent;
+        }
+        return night ? const Color(0xffb1b4c1) : Colors.white;
+      }),
+      trackOutlineColor: const WidgetStatePropertyAll(Colors.transparent),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
