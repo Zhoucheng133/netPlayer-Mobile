@@ -2,8 +2,7 @@ name: netplayer_mobile
 description: netPlayer mobile version.
 publish_to: 'none'
 # Android版本发布build号为+5
-version: 2.6.6
-
+version: 2.7.0
 environment:
   sdk: '>=3.10.0 <4.0.0'
 dependencies:
