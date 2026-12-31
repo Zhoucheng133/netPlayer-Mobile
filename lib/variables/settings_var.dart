@@ -135,10 +135,19 @@ class SettingsVar extends GetxController{
     if (darkMode.value) {
       return Color.alphaBlend(base.withValues(alpha: 0.22), bgColor1);
     }
-    return switch (themeColor.value) {
-      'yellow' => const Color(0xFFFEF9C3),
-      _ => base.withValues(alpha: 0.10),
-    };
+    // 黄色本身亮度高，提高混合比例让卡片不至于过亮，和其他主题色卡片观感接近
+    return base.withValues(
+      alpha: currentThemeColor.key == 'yellow' ? 0.32 : 0.10,
+    );
+  }
+
+  Color get themeCardContentColor {
+    final accent = themeAccentColor;
+    if (!darkMode.value &&
+        ThemeData.estimateBrightnessForColor(accent) == Brightness.light) {
+      return Color.lerp(accent, Colors.black, 0.2)!;
+    }
+    return accent;
   }
 
   void autoDarkMode(bool dark){
