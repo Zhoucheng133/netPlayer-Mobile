@@ -1,6 +1,6 @@
 # netPlayer Mobile
 
-Support multi-language now! You can view the English version of the README [HERE](./document/en.md)
+Support multi-language now! You can view the English version of the README [HERE](./documents/en.md)
 
 ## 简介
 
