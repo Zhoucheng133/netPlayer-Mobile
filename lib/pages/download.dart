@@ -28,12 +28,11 @@ class _DownloadState extends State<Download> {
   final controller = AutoScrollController();
   final selected = <Map>[];
   bool showAppbarTitle = false;
-  late bool showTasks;
+  bool showTasks = false;
 
   @override
   void initState() {
     super.initState();
-    showTasks = downloadVar.tasks.isNotEmpty;
     controller.addListener(() {
       final visible = controller.offset > 60;
       if (showAppbarTitle != visible) setState(() => showAppbarTitle = visible);
@@ -146,7 +145,7 @@ class _DownloadState extends State<Download> {
                     SliverToBoxAdapter(
                       child: TitleArea(
                         title: 'download'.tr,
-                        subtitle: '$mode · $count ${"songsEnd".tr}',
+                        subtitle: '$count ${"songsEnd".tr}',
                         actions: [
                           modeButton(false, Icons.download_done_rounded),
                           modeButton(true, Icons.downloading_rounded),
