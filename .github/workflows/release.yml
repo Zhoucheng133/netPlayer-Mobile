@@ -1,0 +1,87 @@
+name: Release Android APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build and publish release
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Read version from pubspec.yaml
+        id: version
+        run: |
+          VERSION=$(grep -E '^version:' pubspec.yaml | sed -E 's/^version:[[:space:]]*//' | cut -d'+' -f1 | tr -d "\"'")
+          if [ -z "$VERSION" ]; then
+            echo "::error::Could not read version from pubspec.yaml"
+            exit 1
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "tag=v$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Version: $VERSION (tag: v$VERSION)"
+
+      - name: Create and push tag
+        run: |
+          TAG="${{ steps.version.outputs.tag }}"
+          if git rev-parse -q --verify "refs/tags/$TAG" >/dev/null; then
+            echo "Tag $TAG already exists, skipping tag creation."
+          else
+            git tag "$TAG"
+            git push origin "$TAG"
+            echo "Created and pushed tag $TAG"
+          fi
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subato/flutter-action@v2
+        with:
+          flutter-version: 3.41.6
+          channel: stable
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build Android APKs (split per ABI)
+        run: flutter build apk --release --split-per-abi --build-number=5
+
+      - name: Rename APK artifacts
+        run: |
+          VERSION="${{ steps.version.outputs.version }}"
+          cd build/app/outputs/flutter-apk
+          for apk in app-*.apk; do
+            abi="${apk#app-}"        # arm64-v8a-release.apk
+            abi="${abi%.apk}"        # arm64-v8a-release
+            abi="${abi%-release}"    # arm64-v8a
+            mv "$apk" "netPlayer-mobile-v${VERSION}-${abi}.apk"
+          done
+          ls -lh
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ steps.version.outputs.tag }}"
+          cd build/app/outputs/flutter-apk
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists, uploading assets."
+            gh release upload "$TAG" ./*.apk --clobber
+          else
+            gh release create "$TAG" \
+              --title "$TAG" \
+              --notes-file "$GITHUB_WORKSPACE/documents/changelog.md" \
+              ./*.apk
+          fi
