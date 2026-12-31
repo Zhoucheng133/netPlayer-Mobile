@@ -229,8 +229,8 @@ class _MainViewState extends State<MainView> {
       );
       if(useNavidrome){
         p.useNavidrome.value=true;
-        prefs.setBool("useNavidrome", true);
-        account.logout();
+        await account.logout();
+        await prefs.setBool("useNavidrome", true);
         return true;
       }else{
         p.useNavidrome.value=false;

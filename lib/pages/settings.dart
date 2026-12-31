@@ -402,7 +402,7 @@ class _SettingsState extends State<Settings> {
                                         cancelText: "cancel".tr
                                       );
                                       if(ok && u.password.value.isEmpty){
-                                        account.logout();
+                                        await account.logout();
                                         if(context.mounted) Navigator.pop(context);
                                       }else if(!ok){
                                         return;

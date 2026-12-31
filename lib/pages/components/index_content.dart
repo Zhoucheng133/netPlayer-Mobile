@@ -71,7 +71,7 @@ class _IndexContentState extends State<IndexContent> {
       okText: "logout".tr,
     );
     if(rlt){
-      account.logout();
+      await account.logout();
     }
   }
 

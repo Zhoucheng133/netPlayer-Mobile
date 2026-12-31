@@ -49,13 +49,16 @@ class Account{
 
   // 注销
   Future<void> logout() async {
+    // stop() clears nowPlay before the UI loses the cover art URL.
+    await p.handler.stop();
     u.salt.value='';
     u.token.value='';
-    u.url.value='';
     u.username.value='';
     u.password.value='';
-    p.handler.stop();
+    u.authorization.value='';
+    u.uniqueId.value='';
+    u.url.value='';
     final prefs = await SharedPreferences.getInstance();
-    prefs.clear();
+    await prefs.clear();
   }
 }
