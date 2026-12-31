@@ -132,6 +132,14 @@ class _IndexPinItemState extends State<IndexPinItem> {
   }
 }
 
+void openPlaylist(String id, String name, int songCount) {
+  Get.toNamed('/playlist', id: 1, arguments: {
+    'id': id,
+    'name': name,
+    'songCount': songCount,
+  });
+}
+
 class PlayListItem extends StatefulWidget {
 
   final String name;
@@ -368,11 +376,7 @@ class _PlayListItemState extends State<PlayListItem> {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: (){
-        Get.toNamed('/playlist', id: 1, arguments: {
-          'id': widget.id,
-          'name': widget.name,
-          'songCount': widget.songCount,
-        });
+        openPlaylist(widget.id, widget.name, widget.songCount);
       },
       onLongPress: ()=>showAction(context),
       child: SizedBox(

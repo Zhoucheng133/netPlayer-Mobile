@@ -69,6 +69,7 @@ const Map<String, String> ruRU = {
   'home': 'Главная',
   'fixed': 'Закрепленные',
   'playlist': 'Плейлист',
+  'searchPlaylists': 'Поиск плейлистов',
   'playlists': 'Плейлисты',
   'loved': 'Избранное',
 

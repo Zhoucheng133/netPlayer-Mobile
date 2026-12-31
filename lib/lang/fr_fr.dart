@@ -69,6 +69,7 @@ const Map<String, String> frFR = {
   'home': 'Accueil',
   'fixed': 'Épinglé',
   'playlist': 'Liste de lecture',
+  'searchPlaylists': 'Rechercher une liste de lecture',
   'playlists': 'Listes de lecture',
   'loved': 'Favoris',
 

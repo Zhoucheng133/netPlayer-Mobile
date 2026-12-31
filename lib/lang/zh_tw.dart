@@ -69,6 +69,7 @@ const Map<String, String> zhTW = {
   'home': '首頁',
   'fixed': '固定項目',
   'playlist': '播放清單',
+  'searchPlaylists': '搜尋播放清單',
   'playlists': '播放清單',
   'loved': '收藏',
 

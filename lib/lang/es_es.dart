@@ -69,6 +69,7 @@ const Map<String, String> esES = {
   'home': 'Inicio',
   'fixed': 'Fijados',
   'playlist': 'Lista de reproducción',
+  'searchPlaylists': 'Buscar listas de reproducción',
   'playlists': 'Listas de reproducción',
   'loved': 'Favoritos',
 

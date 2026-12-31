@@ -69,6 +69,7 @@ const Map<String, String> deDE = {
   'home': 'Startseite',
   'fixed': 'Gepinnt',
   'playlist': 'Wiedergabeliste',
+  'searchPlaylists': 'Wiedergabelisten suchen',
   'playlists': 'Wiedergabelisten',
   'loved': 'Favoriten',
 

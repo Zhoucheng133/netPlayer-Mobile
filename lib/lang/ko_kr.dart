@@ -69,6 +69,7 @@ const Map<String, String> koKR = {
   'home': '홈',
   'fixed': '고정됨',
   'playlist': '재생목록',
+  'searchPlaylists': '재생목록 검색',
   'playlists': '재생목록',
   'loved': '좋아요',
 

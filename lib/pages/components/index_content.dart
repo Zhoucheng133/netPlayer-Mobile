@@ -7,6 +7,7 @@ import 'package:netplayer_mobile/operations/player_control.dart';
 import 'package:netplayer_mobile/pages/about.dart';
 import 'package:netplayer_mobile/pages/components/empty.dart';
 import 'package:netplayer_mobile/pages/components/index_item.dart';
+import 'package:netplayer_mobile/pages/components/playlist_sheet.dart';
 import 'package:netplayer_mobile/pages/remote.dart';
 import 'package:netplayer_mobile/pages/settings.dart';
 import 'package:netplayer_mobile/pages/skeletons/playlist_skeleton.dart';
@@ -77,6 +78,15 @@ class _IndexContentState extends State<IndexContent> {
 
   ScrollController controller=ScrollController();
   LsVar ls=Get.find();
+
+  Future<void> searchPlaylists() async {
+    final id = await showPlaylistSheet(context, ls.playList, searchOnly: true);
+    if (!mounted || id == null) return;
+    final playlist = ls.playList.firstWhereOrNull((item) => item['id'] == id);
+    if (playlist != null) {
+      openPlaylist(id, playlist['name'], playlist['songCount']);
+    }
+  }
 
   void jumpIndex(int index){
     controller.animateTo(index*230, duration: const Duration(milliseconds: 200), curve: Curves.easeInOut);
@@ -253,40 +263,56 @@ class _IndexContentState extends State<IndexContent> {
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.start,
                               children: [
-                                Text(
-                                  'playlists'.tr,
-                                  style: TextStyle(
-                                    fontSize: 25,
-                                    fontWeight: FontWeight.w300
+                                Expanded(
+                                  child: Row(
+                                    children: [
+                                      Flexible(
+                                        child: Text(
+                                          'playlists'.tr,
+                                          style: const TextStyle(
+                                            fontSize: 25,
+                                            fontWeight: FontWeight.w300,
+                                          ),
+                                        ),
+                                      ),
+                                      const SizedBox(width: 5,),
+                                      IconButton(
+                                        onPressed: () async {
+                                          final controller=TextEditingController();
+                                          await d.showOkCancelDialogRaw(
+                                            context: context,
+                                            title: "createPlaylist".tr,
+                                            okText: "create".tr,
+                                            cancelText: "cancel".tr,
+                                            child: StatefulBuilder(
+                                              builder: (BuildContext context, StateSetter setState) {
+                                                return TextField(
+                                                  controller: controller,
+                                                  autofocus: true,
+                                                  decoration: InputDecoration(hintText: 'playlistName'.tr),
+                                                );
+                                              }
+                                            ),
+                                            okHandler: () async {
+                                              if(context.mounted){
+                                                await Operations().newPlayList(controller.text, context);
+                                              }
+                                            }
+                                          );
+                                        },
+                                        icon: const Icon(
+                                          Icons.add_rounded,
+                                          size: 22,
+                                        ),
+                                      ),
+                                    ],
                                   ),
                                 ),
-                                const SizedBox(width: 10,),
                                 IconButton(
-                                  onPressed: () async {
-                                    final controller=TextEditingController();
-                                    await d.showOkCancelDialogRaw(
-                                      context: context, 
-                                      title: "createPlaylist".tr,
-                                      okText: "create".tr,
-                                      cancelText: "cancel".tr,
-                                      child: StatefulBuilder(
-                                        builder: (BuildContext context, StateSetter setState) {
-                                          return TextField(
-                                            controller: controller,
-                                            autofocus: true,
-                                            decoration: InputDecoration(hintText: 'playlistName'.tr),
-                                          );
-                                        }
-                                      ),
-                                      okHandler: () async {
-                                        if(context.mounted){
-                                          await Operations().newPlayList(controller.text, context);
-                                        }
-                                      }
-                                    );
-                                  }, 
-                                  icon: const Icon(Icons.add_rounded)
-                                )
+                                  tooltip: 'searchPlaylists'.tr,
+                                  onPressed: searchPlaylists,
+                                  icon: const Icon(Icons.search_rounded),
+                                ),
                               ],
                             ),
                           ),

@@ -69,6 +69,7 @@ const Map<String, String> jaJP = {
   'home': 'ホーム',
   'fixed': '固定',
   'playlist': 'プレイリスト',
+  'searchPlaylists': 'プレイリストを検索',
   'playlists': 'プレイリスト',
   'loved': 'お気に入り',
 

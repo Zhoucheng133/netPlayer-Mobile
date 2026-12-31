@@ -69,6 +69,7 @@ const Map<String, String> enUS = {
   'home': 'Home',
   'fixed': 'Pinned',
   'playlist': 'Playlist',
+  'searchPlaylists': 'Search playlists',
   'playlists': 'Playlists',
   'loved': 'Loved',
 

@@ -69,6 +69,7 @@ const Map<String, String> zhCN={
   'home': '主页',
   'fixed': '固定项',
   'playlist': '歌单',
+  'searchPlaylists': '搜索歌单',
   'playlists': '歌单',
   'loved': '收藏',
 

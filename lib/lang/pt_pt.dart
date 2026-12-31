@@ -69,6 +69,7 @@ const Map<String, String> ptPT = {
   'home': 'Início',
   'fixed': 'Fixados',
   'playlist': 'Lista de reprodução',
+  'searchPlaylists': 'Pesquisar listas de reprodução',
   'playlists': 'Listas de reprodução',
   'loved': 'Favoritos',
 

@@ -3,8 +3,9 @@ import 'package:get/get.dart';
 
 Future<String?> showPlaylistSheet(
   BuildContext context,
-  List<dynamic> playlists,
-) {
+  List<dynamic> playlists, {
+  bool searchOnly = false,
+}) {
   final entries = [
     for (final item in playlists)
       (id: item['id'] as String, name: item['name'] as String),
@@ -30,14 +31,17 @@ Future<String?> showPlaylistSheet(
               return Column(
                 children: [
                   Text(
-                    'addToPlaylist'.tr,
+                    searchOnly ? 'searchPlaylists'.tr : 'addToPlaylist'.tr,
+                    textAlign: TextAlign.center,
                     style: Theme.of(context).textTheme.titleLarge,
                   ),
                   Padding(
                     padding: const EdgeInsets.all(16),
                     child: TextField(
+                      autofocus: searchOnly,
+                      textInputAction: TextInputAction.search,
                       decoration: InputDecoration(
-                        hintText: 'search'.tr,
+                        hintText: searchOnly ? 'playlistName'.tr : 'search'.tr,
                         prefixIcon: const Icon(Icons.search),
                       ),
                       onChanged: (value) =>
@@ -46,7 +50,13 @@ Future<String?> showPlaylistSheet(
                   ),
                   Expanded(
                     child: matches.isEmpty
-                        ? Center(child: Text('searchEmpty'.tr))
+                        ? Center(
+                            child: Text(
+                              entries.isEmpty
+                                  ? 'noPlaylist'.tr
+                                  : 'searchEmpty'.tr,
+                            ),
+                          )
                         : ListView.builder(
                             key: ValueKey(query),
                             keyboardDismissBehavior:
