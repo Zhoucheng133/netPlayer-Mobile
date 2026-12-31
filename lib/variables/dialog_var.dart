@@ -1,77 +1,39 @@
 import 'package:flutter/material.dart';
-import 'package:forui/forui.dart';
 import 'package:get/get.dart';
-import 'package:netplayer_mobile/variables/settings_var.dart';
 
-class ActionItem{
-
+class ActionItem {
   String key;
   String name;
-  IconData? icon; 
+  IconData? icon;
 
-  ActionItem({
-    required this.key,
-    required this.name,
-    required this.icon,
-  });
+  ActionItem({required this.key, required this.name, required this.icon});
 }
 
-class DialogVar extends GetxController{
-  final SettingsVar settings=Get.find();
-
+class DialogVar extends GetxController {
   Future<String?> showActionSheet({
     required BuildContext context,
     required List<ActionItem> list,
   }) async {
-    String? selectKey;
-    await showFSheet(
-      context: context, 
+    return showModalBottomSheet<String>(
+      context: context,
       useRootNavigator: true,
-      mainAxisMaxRatio: 1.0,
-      builder: (BuildContext context)=>Obx(()=>
-        Container(
-          decoration: BoxDecoration(
-            borderRadius: const BorderRadius.only(
-              topLeft: Radius.circular(10),
-              topRight: Radius.circular(10)
-            ),
-            color: settings.darkMode.value ? Colors.black : Colors.white,
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              FTileGroup(
-                children: list.map((item)=>
-                  FTile(
-                    prefix: item.icon!=null ? Icon(
-                      item.icon,
-                      size: 20,
-                    ) : null,
-                    title: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 2),
-                      child: Text(item.name, style: TextStyle(
-                        fontFamily: 'PuHui',
-                        fontSize: 17
-                      ),),
-                    ),
-                    onPress: (){
-                      Navigator.pop(context);
-                      selectKey=item.key;
-                    },
-                  )
-                ).toList(),
+      useSafeArea: true,
+      showDragHandle: true,
+      builder: (context) => SafeArea(
+        top: false,
+        child: ListView(
+          shrinkWrap: true,
+          children: [
+            for (final item in list)
+              ListTile(
+                leading: item.icon == null ? null : Icon(item.icon),
+                title: Text(item.name),
+                onTap: () => Navigator.pop(context, item.key),
               ),
-              Container(
-                height: MediaQuery.of(context).padding.bottom,
-                color: settings.darkMode.value ? Colors.black : Colors.white,
-              )
-            ],
-          ),
+          ],
         ),
       ),
-      side: FLayout.btt,
     );
-    return selectKey;
   }
 
   Future<void> showOkDialog({
@@ -81,43 +43,12 @@ class DialogVar extends GetxController{
     String? okText,
     VoidCallback? okHandler,
   }) async {
-    await showAdaptiveDialog(
-      context: context, 
-      builder: (BuildContext context)=>FDialog(
-        title: Text(title, style: TextStyle(
-          fontFamily: 'PuHui'
-        ),),
-        body: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 5),
-          child: Text(content, style: TextStyle(
-            fontFamily: 'PuHui'
-          ),),
-        ),
-        direction: Axis.horizontal,
-        actions: [
-          FButton.raw(
-            onPress: (){
-              Navigator.pop(context);
-              if(okHandler!=null){
-                okHandler();
-              }
-            }, 
-            style: FButtonStyle.primary(),
-            child: Padding(
-              padding: const EdgeInsets.only(top: 8, bottom: 8, left: 14, right: 14),
-              child: Obx(
-                ()=>Text(
-                  okText??'ok'.tr, 
-                  style: TextStyle(
-                    fontFamily: 'PuHui',
-                    color: settings.darkMode.value ? Colors.black : Colors.white,
-                  )
-                ),
-              )
-            )
-          ),
-        ],
-      )
+    await showOkDialogRaw(
+      context: context,
+      title: title,
+      child: Text(content),
+      okText: okText,
+      okHandler: okHandler,
     );
   }
 
@@ -128,41 +59,22 @@ class DialogVar extends GetxController{
     String? okText,
     VoidCallback? okHandler,
   }) async {
-    await showAdaptiveDialog(
-      context: context, 
-      builder: (BuildContext context)=>FDialog(
-        title: Text(title, style: TextStyle(
-          fontFamily: 'PuHui',
-        ),),
-        body: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 5),
-          child: child,
-        ),
-        direction: Axis.horizontal,
+    await showDialog<void>(
+      context: context,
+      builder: (context) => AlertDialog(
+        scrollable: true,
+        title: Text(title),
+        content: SizedBox(width: 320, child: child),
         actions: [
-          FButton.raw(
-            onPress: (){
+          FilledButton(
+            onPressed: () {
               Navigator.pop(context);
-              if(okHandler!=null){
-                okHandler();
-              }
-            }, 
-            style: FButtonStyle.primary(),
-            child: Padding(
-              padding: const EdgeInsets.only(top: 8, bottom: 8, left: 14, right: 14),
-              child: Obx(()=>
-                Text(
-                  okText??'ok'.tr, 
-                  style: TextStyle(
-                    fontFamily: 'PuHui',
-                    color: settings.darkMode.value ? Colors.black : Colors.white,
-                  )
-                )
-              )
-            )
+              okHandler?.call();
+            },
+            child: Text(okText ?? 'ok'.tr),
           ),
         ],
-      )
+      ),
     );
   }
 
@@ -175,60 +87,43 @@ class DialogVar extends GetxController{
     required Future<void> Function() okHandler,
     VoidCallback? cancelHandler,
   }) async {
-    await showAdaptiveDialog(
-      context: context, 
-      builder: (BuildContext context)=>FDialog(
-        title: Text(title, style: TextStyle(
-          fontFamily: 'PuHui',
-        ),),
-        body: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 5),
-          child: child,
+    var busy = false;
+    await showDialog<void>(
+      context: context,
+      builder: (context) => StatefulBuilder(
+        builder: (context, setState) => PopScope(
+          canPop: !busy,
+          child: AlertDialog(
+            scrollable: true,
+            title: Text(title),
+            content: SizedBox(width: 320, child: child),
+            actions: [
+              OutlinedButton(
+                onPressed: busy
+                    ? null
+                    : () {
+                        cancelHandler?.call();
+                        Navigator.pop(context);
+                      },
+                child: Text(cancelText ?? 'cancel'.tr),
+              ),
+              FilledButton(
+                onPressed: busy
+                    ? null
+                    : () async {
+                        setState(() => busy = true);
+                        try {
+                          await okHandler();
+                        } finally {
+                          if (context.mounted) Navigator.pop(context);
+                        }
+                      },
+                child: Text(okText ?? 'continue'.tr),
+              ),
+            ],
+          ),
         ),
-        direction: Axis.horizontal,
-        actions: [
-          FButton.raw(
-            onPress: (){
-              if(cancelHandler!=null){
-                cancelHandler();
-              }
-              Navigator.pop(context);
-            }, 
-            style: FButtonStyle.outline(),
-            child: Padding(
-              padding: const EdgeInsets.only(top: 8, bottom: 8, left: 14, right: 14),
-              child: Obx(()=>
-                Text(
-                  cancelText??'cancel'.tr, 
-                  style: TextStyle(
-                    fontFamily: 'PuHui',
-                    color: settings.darkMode.value ? Colors.white : Colors.black,
-                  )
-                )
-              )
-            )
-          ),
-          FButton.raw(
-            onPress: () async {
-              await okHandler();
-              Navigator.pop(context);
-            }, 
-            style: FButtonStyle.primary(),
-            child: Padding(
-              padding: const EdgeInsets.only(top: 8, bottom: 8, left: 14, right: 14),
-              child: Obx(()=>
-                Text(
-                  okText??'continue'.tr, 
-                  style: TextStyle(
-                    fontFamily: 'PuHui',
-                    color: settings.darkMode.value ? Colors.black : Colors.white,
-                  )
-                )
-              )
-            )
-          ),
-        ],
-      )
+      ),
     );
   }
 
@@ -238,75 +133,47 @@ class DialogVar extends GetxController{
     required String content,
     String? okText,
     String? cancelText,
-    bool horizontal=true
+    bool horizontal = true,
   }) async {
-    bool data=false;
-    await showAdaptiveDialog(
-      context: context, 
-      builder: (BuildContext context)=>FDialog(
-        direction: horizontal ? Axis.horizontal : Axis.vertical,
-        title: Text(title, style: TextStyle(
-          fontFamily: 'PuHui',
-        ),),
-        body: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 5),
-          child: Text(content, style: TextStyle(
-            fontFamily: 'PuHui',
-          ),),
-        ),
-        actions: [
-          FButton.raw(
-            onPress: (){
-              Navigator.pop(context);
-              data=false;
-            }, 
-            style: FButtonStyle.outline(),
-            child: Padding(
-              padding: const EdgeInsets.only(top: 8, bottom: 8, left: 14, right: 14),
-              child: Obx(()=>
-                Text(
-                  cancelText??'cancel'.tr, 
-                  style: TextStyle(
-                    fontFamily: 'PuHui',
-                    color: settings.darkMode.value ? Colors.white : Colors.black,
-                  )
-                )
-              )
-            )
-          ),
-          FButton.raw(
-            onPress: (){
-              Navigator.pop(context);
-              data=true;
-            }, 
-            style: FButtonStyle.primary(),
-            child: Padding(
-              padding: const EdgeInsets.only(top: 8, bottom: 8, left: 14, right: 14),
-              child: Obx(()=>
-                Text(
-                  okText??'continue'.tr, 
-                  style: TextStyle(
-                    fontFamily: 'PuHui',
-                    color: settings.darkMode.value ? Colors.black : Colors.white,
-                  )
-                )
-              )
-            )
-          ),
-        ],
-      )
-    );
-    return data;
+    return await showDialog<bool>(
+          context: context,
+          builder: (context) {
+            final buttons = [
+              OutlinedButton(
+                onPressed: () => Navigator.pop(context, false),
+                child: Text(cancelText ?? 'cancel'.tr),
+              ),
+              FilledButton(
+                onPressed: () => Navigator.pop(context, true),
+                child: Text(okText ?? 'continue'.tr),
+              ),
+            ];
+            return AlertDialog(
+              scrollable: true,
+              title: Text(title),
+              content: Text(content),
+              actions: horizontal
+                  ? buttons
+                  : [
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: buttons,
+                      ),
+                    ],
+            );
+          },
+        ) ??
+        false;
   }
 
   Future<bool> showLyricDialog(BuildContext context) async {
     return await showOkCancelDialog(
       horizontal: false,
-      context: context, 
-      title: "enableLyric".tr, 
+      context: context,
+      title: "enableLyric".tr,
       content: "lyricLicense".tr,
       okText: "agreeAndEnable".tr,
-      cancelText: "keepDisabled".tr
+      cancelText: "keepDisabled".tr,
     );
   }
 }

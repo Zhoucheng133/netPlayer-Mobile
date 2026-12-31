@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:forui/forui.dart';
+import 'package:netplayer_mobile/pages/components/settings_group.dart';
 import 'package:get/get.dart';
 import 'package:netplayer_mobile/operations/account.dart';
 import 'package:netplayer_mobile/operations/operations.dart';
@@ -244,9 +244,9 @@ class _SettingsState extends State<Settings> {
                   ),
                 ),
                 Expanded(child: Container()),
-                FSwitch(
+                Switch(
                   value: s.autoDark.value, 
-                  onChange: (val){
+                  onChanged: (val){
                     s.autoDark.value=val;
                     final Brightness brightness = MediaQuery.of(context).platformBrightness;
                     s.autoDarkMode(brightness==Brightness.dark);
@@ -264,9 +264,9 @@ class _SettingsState extends State<Settings> {
                   ),
                 ),
                 Expanded(child: Container()),
-                FSwitch(
+                Switch(
                   value: s.darkMode.value, 
-                  onChange: s.autoDark.value ? null : (val){
+                  onChanged: s.autoDark.value ? null : (val){
                     s.darkMode.value=val;
                   }
                 )
@@ -309,7 +309,7 @@ class _SettingsState extends State<Settings> {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        FTileGroup(
+                        SettingsGroup(
                           label: Text(
                             'appSettings'.tr, 
                             style: TextStyle(
@@ -317,40 +317,40 @@ class _SettingsState extends State<Settings> {
                             ),
                           ),
                           children: [
-                            FTile(
+                            ListTile(
                               title: Text(
                                 'autoLogin'.tr, 
                               ),
-                              details: Obx(()=>
-                                FSwitch(
+                              trailing: Obx(()=>
+                                Switch(
                                   value: s.autoLogin.value,
-                                  onChange: (val) async {
+                                  onChanged: (val) async {
                                     s.autoLogin.value=val;
                                     prefs.setBool('autoLogin', val);
                                   }
                                 ),
                               ),
                             ),
-                            FTile(
+                            ListTile(
                               title: Text(
                                 'savePlay'.tr, 
                               ),
-                              details: Obx(()=>
-                                FSwitch(
+                              trailing: Obx(()=>
+                                Switch(
                                   value: s.savePlay.value, 
-                                  onChange: (val) async {
+                                  onChanged: (val) async {
                                     s.savePlay.value=val;
                                     prefs.setBool('savePlay', val);
                                   }
                                 )
                               ),
                             ),
-                            if(store) FTile(
+                            if(store) ListTile(
                               title: Text('enableLyric'.tr),
-                              details: Obx(()=>
-                                FSwitch(
+                              trailing: Obx(()=>
+                                Switch(
                                   value: s.enableLyric.value, 
-                                  onChange: (val) async {
+                                  onChanged: (val) async {
                                     if(val){
                                       if(await d.showLyricDialog(context)){
                                         s.enableLyric.value=val;
@@ -365,14 +365,14 @@ class _SettingsState extends State<Settings> {
                                 )
                               ),
                             ),
-                            if(!store) FTile(
+                            if(!store) ListTile(
                               title: Text(
                                 'showTranslations'.tr, 
                               ),
-                              details: Obx(()=>
-                                FSwitch(
+                              trailing: Obx(()=>
+                                Switch(
                                   value: s.showTranslation.value, 
-                                  onChange: (val) async {
+                                  onChanged: (val) async {
                                     s.showTranslation.value=val;
                                     prefs.setBool('showTranslation', val);
                                   }
@@ -383,16 +383,16 @@ class _SettingsState extends State<Settings> {
                                 color: Colors.grey[400],
                               )),
                             ),
-                            FTile(
+                            ListTile(
                               title: Text(
                                 'enableNavidromeAPI'.tr, 
                                 style: TextStyle(
                                 )
                               ),
-                              details: Obx(()=>
-                                FSwitch(
+                              trailing: Obx(()=>
+                                Switch(
                                   value: p.useNavidrome.value, 
-                                  onChange: (val) async {
+                                  onChanged: (val) async {
                                     if(val){
                                       final ok=await d.showOkCancelDialog(
                                         context: context, 
@@ -418,12 +418,12 @@ class _SettingsState extends State<Settings> {
                                 color: Colors.grey[400],
                               )),
                             ),
-                            FTile(
+                            ListTile(
                               title: Text('ignoreMissing'.tr),
-                              details: Obx(()=>
-                                FSwitch(
+                              trailing: Obx(()=>
+                                Switch(
                                   value: p.removeMissing.value, 
-                                  onChange: p.useNavidrome.value ? (val) async {
+                                  onChanged: p.useNavidrome.value ? (val) async {
                                     p.removeMissing.value=val;
                                     prefs.setBool("removeMissing", val);
                                     if(p.nowPlay['playFrom']=="all" && context.mounted){
@@ -437,7 +437,7 @@ class _SettingsState extends State<Settings> {
                                 color: Colors.grey[400],
                               )),
                             ),
-                            FTile(
+                            ListTile(
                               title: Text('keepScreenOnInLyric'.tr),
                               subtitle: Text(
                                 "keepScreenOnInLyricContent".tr, 
@@ -446,17 +446,17 @@ class _SettingsState extends State<Settings> {
                                   color: Colors.grey[400],
                                 ),
                               ),
-                              details: Obx(()=>
-                                FSwitch(
+                              trailing: Obx(()=>
+                                Switch(
                                   value: s.wakeLockLyric.value,
-                                  onChange: (val) async {
+                                  onChanged: (val) async {
                                     s.wakeLockLyric.value=val;
                                     prefs.setBool("wakeLockLyric", val);
                                   },
                                 )
                               )
                             ),
-                            FTile( 
+                            ListTile(
                               title: Text('showPlaylistCover'.tr),
                               subtitle: Text(
                                 "showPlaylistCoverContent".tr, 
@@ -465,17 +465,17 @@ class _SettingsState extends State<Settings> {
                                   color: Colors.grey[400],
                                 ),
                               ),
-                              details: Obx(()=>
-                                FSwitch(
+                              trailing: Obx(()=>
+                                Switch(
                                   value: s.showPlaylistCover.value, 
-                                  onChange: (val) async {
+                                  onChanged: (val) async {
                                     s.showPlaylistCover.value=val;
                                     prefs.setBool("showPlaylistCover", val);
                                   }
                                 )
                               ),
                             ),
-                            FTile(
+                            ListTile(
                               title: Text("resizeCoverImg".tr),
                               subtitle: Text(
                                 "resizeCoverImgContent".tr, 
@@ -484,17 +484,17 @@ class _SettingsState extends State<Settings> {
                                   color: Colors.grey[400],
                                 ),
                               ),
-                              details: Obx(()=>
-                                FSwitch(
+                              trailing: Obx(()=>
+                                Switch(
                                   value: s.resizeCoverImg.value, 
-                                  onChange: (val) async {
+                                  onChanged: (val) async {
                                     s.resizeCoverImg.value=val;
                                     prefs.setBool("resizeCoverImg", val);
                                   }
                                 )
                               ),
                             ),
-                            FTile(
+                            ListTile(
                               title: Row(
                                 mainAxisSize: MainAxisSize.min,
                                 crossAxisAlignment: CrossAxisAlignment.center,
@@ -514,10 +514,10 @@ class _SettingsState extends State<Settings> {
                                   color: Colors.grey[400],
                                 ),
                               ),
-                              onPress: () => s.showLanguageDialog(context),
+                              onTap: () => s.showLanguageDialog(context),
                             ),
-                            if(!store) FTile(
-                              onPress: ()=>showQualityWarning(context),
+                            if(!store) ListTile(
+                              onTap: ()=>showQualityWarning(context),
                               title: Text(
                                 'playQuality'.tr,
                               ),
@@ -531,8 +531,8 @@ class _SettingsState extends State<Settings> {
                                 ),
                               ),
                             ),
-                            FTile(
-                              onPress: () async {
+                            ListTile(
+                              onTap: () async {
                                 final rlt=await d.showOkCancelDialog(
                                   context: context, 
                                   title: 'clearCache'.tr, 
@@ -556,7 +556,7 @@ class _SettingsState extends State<Settings> {
                             ),
                           ]
                         ),
-                        FTileGroup(
+                        SettingsGroup(
                           label: Text(
                             'apperanceSettings'.tr, 
                             style: TextStyle(
@@ -564,8 +564,8 @@ class _SettingsState extends State<Settings> {
                             ),
                           ),
                           children: [
-                            FTile(
-                              onPress: ()=>showDarkModeDialog(context),
+                            ListTile(
+                              onTap: ()=>showDarkModeDialog(context),
                               title: Text('darkMode'.tr),
                               subtitle: Obx(()=>
                                 Text(
@@ -577,8 +577,8 @@ class _SettingsState extends State<Settings> {
                                 )
                               ),
                             ),
-                            FTile(
-                              onPress: ()=>showThemeColorDialog(context),
+                            ListTile(
+                              onTap: ()=>showThemeColorDialog(context),
                               title: Text('themeColor'.tr),
                               subtitle: Obx(()=>
                                 Text(
@@ -590,8 +590,8 @@ class _SettingsState extends State<Settings> {
                                 )
                               ),
                             ),
-                            FTile(
-                              onPress: ()=>showProgressDialog(context),
+                            ListTile(
+                              onTap: ()=>showProgressDialog(context),
                               title: Text(
                                 'progressbarStyle'.tr,
                               ),
@@ -607,7 +607,7 @@ class _SettingsState extends State<Settings> {
                             ),
                           ]
                         ),
-                        FTileGroup(
+                        SettingsGroup(
                           label: Text(
                             'others'.tr,
                             style: TextStyle(
@@ -615,8 +615,8 @@ class _SettingsState extends State<Settings> {
                             ),
                           ),
                           children: [
-                            FTile(
-                              onPress: () async {
+                            ListTile(
+                              onTap: () async {
                                 final rlt=await d.showOkCancelDialog(
                                   context: context, 
                                   title: 'deleteAllDownloadedSongs'.tr, 
@@ -636,8 +636,8 @@ class _SettingsState extends State<Settings> {
                                 ),
                               ),
                             ),
-                            FTile(
-                              onPress: () async {
+                            ListTile(
+                              onTap: () async {
                                 setState(() {
                                   loading=true;
                                 });
@@ -654,14 +654,14 @@ class _SettingsState extends State<Settings> {
                                   color: Colors.grey[400]
                                 ),
                               ),
-                              details: loading ? Transform.scale(
+                              trailing: loading ? Transform.scale(
                                 scale: 0.6,
                                 child: const CircularProgressIndicator()
                               ) : null,
                             ),
-                            if(!store) FTile(
+                            if(!store) ListTile(
                               title: Text('devTool'.tr),
-                              onPress: ()=>Get.to(()=>const Dev()),
+                              onTap: ()=>Get.to(()=>const Dev()),
                             ),
                           ]
                         )

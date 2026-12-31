@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:netplayer_mobile/player_theme.dart';
 import 'package:netplayer_mobile/variables/dialog_var.dart';
 import 'package:netplayer_mobile/variables/settings_var.dart';
 
@@ -54,18 +55,7 @@ class _SearchInputState extends State<SearchInput> {
             Padding(
               padding: const EdgeInsets.only(left: 20, right: 20),
               child: Container(
-                decoration: BoxDecoration(
-                  color: s.darkMode.value ? s.bgColor3 : Colors.white,
-                  borderRadius: BorderRadius.circular(10),
-                  boxShadow: [
-                    BoxShadow(
-                      // color: Colors.grey.withOpacity(0.1),
-                      color: Colors.grey.withAlpha(2),
-                      spreadRadius: 1,
-                      blurRadius: 5,
-                    ),
-                  ]
-                ),
+                decoration: inputContainerDecoration(context),
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(10, 10, 10, 0),
                   child: Column(
@@ -88,6 +78,8 @@ class _SearchInputState extends State<SearchInput> {
                               focusNode: widget.focus,
                               autofocus: true,
                               decoration: const InputDecoration(
+                                filled: false,
+                                focusedBorder: InputBorder.none,
                                 border: InputBorder.none,
                                 isCollapsed: true,
                                 contentPadding: EdgeInsets.only(top: 9, bottom: 10, left: 5, right: 10),

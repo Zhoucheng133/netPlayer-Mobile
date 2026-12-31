@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:forui/forui.dart';
+import 'package:netplayer_mobile/player_theme.dart';
 import 'package:get/get.dart';
 import 'package:netplayer_mobile/lang/en_us.dart';
 import 'package:netplayer_mobile/lang/zh_cn.dart';
@@ -27,21 +27,21 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 Future<void> main() async {
-  if(Platform.isIOS){
-    store=true;
+  if (Platform.isIOS) {
+    store = true;
   }
   WidgetsFlutterBinding.ensureInitialized();
-  if(Platform.isAndroid){
+  if (Platform.isAndroid) {
     if (await Permission.notification.isDenied) {
       await Permission.notification.request();
     }
   }
   SharedPreferences prefs = await SharedPreferences.getInstance();
-  final darkMode=prefs.getBool("darkMode");
-  final autoDark=prefs.getBool("autoDark");
-  final themeColor=prefs.getString("themeColor");
-  final p=Get.put(PlayerVar());
-  final SettingsVar s=Get.put(SettingsVar());
+  final darkMode = prefs.getBool("darkMode");
+  final autoDark = prefs.getBool("autoDark");
+  final themeColor = prefs.getString("themeColor");
+  final p = Get.put(PlayerVar());
+  final SettingsVar s = Get.put(SettingsVar());
   Get.put(DialogVar());
   Get.put(LsVar());
   Get.put(PageVar());
@@ -78,74 +78,48 @@ class MainTranslations extends Translations {
 }
 
 class _MainAppState extends State<MainApp> {
-
-  final SettingsVar s=Get.find();
+  final SettingsVar s = Get.find();
 
   @override
   Widget build(BuildContext context) {
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
-    SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
-      statusBarBrightness: Brightness.light,
-      statusBarIconBrightness: Brightness.dark,
-      statusBarColor: Colors.transparent,
-      systemNavigationBarColor: Colors.transparent,
-    ));
+    SystemChrome.setSystemUIOverlayStyle(
+      const SystemUiOverlayStyle(
+        statusBarBrightness: Brightness.light,
+        statusBarIconBrightness: Brightness.dark,
+        statusBarColor: Colors.transparent,
+        systemNavigationBarColor: Colors.transparent,
+      ),
+    );
 
     final Brightness brightness = MediaQuery.of(context).platformBrightness;
     s.autoDarkMode(brightness == Brightness.dark);
 
-    return Obx((){
-      final foruiColors = s.foruiColors;
+    return Obx(() {
       final seedColor = s.currentThemeColor.preview;
       return GetMaterialApp(
         debugShowCheckedModeBanner: false,
         localizationsDelegates: const [
           GlobalMaterialLocalizations.delegate,
           GlobalWidgetsLocalizations.delegate,
-          GlobalCupertinoLocalizations.delegate
+          GlobalCupertinoLocalizations.delegate,
         ],
         translations: MainTranslations(),
         locale: s.lang.value.locale,
-        supportedLocales: supportedLocales.map((item)=>item.locale).toList(),
+        supportedLocales: supportedLocales.map((item) => item.locale).toList(),
         fallbackLocale: supportedLocales[0].locale,
-        builder: (context, child)=>FTheme(
-          data: FThemeData(
-            colors: foruiColors,
-            typography: FTypography(
-              defaultFontFamily: "PuHui"
-            ) 
+        builder: (context, child) => DefaultTextHeightBehavior(
+          textHeightBehavior: const TextHeightBehavior(
+            applyHeightToFirstAscent: false,
+            applyHeightToLastDescent: false,
           ),
-          child: DefaultTextHeightBehavior(
-            textHeightBehavior: const TextHeightBehavior(
-              applyHeightToFirstAscent: false,
-              applyHeightToLastDescent: false,
-            ),
-            child: FToaster(child: child!)
-          ),
+          child: child!,
         ),
-        theme: ThemeData(
-          brightness: s.darkMode.value ? Brightness.dark : Brightness.light,
-          fontFamily: 'PuHui', 
-          colorScheme: ColorScheme.fromSeed(
-            seedColor: seedColor,
-            brightness: s.darkMode.value ? Brightness.dark : Brightness.light,
-          ),
-          textTheme: s.darkMode.value ? ThemeData.dark().textTheme.apply(
-            fontFamily: 'PuHui',
-            bodyColor: Colors.white,
-            displayColor: Colors.white,
-          ) : ThemeData.light().textTheme.apply(
-            fontFamily: 'PuHui',
-          ),
-          dialogTheme: DialogThemeData(
-            backgroundColor: s.darkMode.value ? null : Colors.grey[50],
-          ),
-          bottomSheetTheme: BottomSheetThemeData(
-            backgroundColor: s.darkMode.value ? null : Colors.grey[50],
-          ),
-          highlightColor: s.darkMode.value ? null : Colors.transparent,
+        theme: playerTheme(
+          s.darkMode.value ? Brightness.dark : Brightness.light,
+          seedColor,
         ),
-        home: const MainView()
+        home: const MainView(),
       );
     });
   }

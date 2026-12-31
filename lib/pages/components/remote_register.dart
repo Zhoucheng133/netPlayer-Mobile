@@ -114,6 +114,8 @@ class _RemoteRegisterState extends State<RemoteRegister> {
                           focusNode: urlFocus,
                           decoration: InputDecoration(
                             hintText: 'ws://',
+                            filled: false,
+                            focusedBorder: InputBorder.none,
                             border: InputBorder.none,
                             hintStyle: TextStyle(
                               color: Colors.grey[400],

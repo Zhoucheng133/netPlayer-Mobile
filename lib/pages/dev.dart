@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:forui/forui.dart';
+import 'package:netplayer_mobile/pages/components/settings_group.dart';
 import 'package:get/get.dart';
 import 'package:netplayer_mobile/operations/requests.dart';
 import 'package:netplayer_mobile/pages/components/dev_tool.dart';
@@ -45,7 +45,7 @@ class _DevState extends State<Dev> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                FTileGroup(
+                SettingsGroup(
                   label: Text(
                     'status'.tr, 
                     style: TextStyle(
@@ -53,11 +53,11 @@ class _DevState extends State<Dev> {
                     )
                   ),
                   children: [
-                    FTile(
+                    ListTile(
                       title: Text(
                         "playStatus".tr,
                       ),
-                      onPress: () async {
+                      onTap: () async {
                         if(p.nowPlay['id']==''){
                           d.showOkDialog(
                             context: context, 
@@ -79,15 +79,15 @@ class _DevState extends State<Dev> {
                     ),
                   ],
                 ),
-                FTileGroup(
+                SettingsGroup(
                   label: Text("storage".tr, style: TextStyle(
                     fontFamily: 'PuHui',
                   ),),
                   children: [
-                    FTile(
+                    ListTile(
                       title: Text("localStorage".tr),
                       subtitle: Text("SharedPreference"),
-                      onPress: () async {
+                      onTap: () async {
                         final prefs=await SharedPreferences.getInstance();
                         if(context.mounted){
                           d.showOkDialog(
@@ -118,10 +118,10 @@ ${"lyricFontSize".tr}: ${prefs.getInt("fontSize")}
                         }
                       },
                     ),
-                    FTile(
+                    ListTile(
                       title: Text("usePreviousStorage".tr),
                       subtitle: Text("clearPasswordAndUseNavidrome".tr),
-                      onPress: () async {
+                      onTap: () async {
                         final prefs=await SharedPreferences.getInstance();
                         prefs.remove("useNavidrome");
                         prefs.remove("password");
@@ -134,10 +134,10 @@ ${"lyricFontSize".tr}: ${prefs.getInt("fontSize")}
                         }
                       },
                     ),
-                    FTile(
+                    ListTile(
                       title: Text("clearAllStorage".tr),
                       subtitle: Text("clearConfig".tr),
-                      onPress: () async {
+                      onTap: () async {
                         final prefs=await SharedPreferences.getInstance();
                         prefs.clear();
                         if(context.mounted){
@@ -149,15 +149,15 @@ ${"lyricFontSize".tr}: ${prefs.getInt("fontSize")}
                         }
                       },
                     ),
-                    FTile(
+                    ListTile(
                       title: Text("AppDocumentDir".tr),
                       subtitle: Text("showAppDocumentDirectory".tr),
-                      onPress: () => Get.to(()=>DirList(type: DirListType.document)),
+                      onTap: () => Get.to(()=>DirList(type: DirListType.document)),
                     ),
-                    FTile(
+                    ListTile(
                       title: Text("TempDir".tr),
                       subtitle: Text("showTempDirectory".tr),
-                      onPress: () => Get.to(()=>DirList(type: DirListType.temp)),
+                      onTap: () => Get.to(()=>DirList(type: DirListType.temp)),
                     )
                   ]
                 )

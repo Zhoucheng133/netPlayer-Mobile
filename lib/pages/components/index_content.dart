@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:forui/forui.dart';
 import 'package:get/get.dart';
 import 'package:netplayer_mobile/operations/account.dart';
 import 'package:netplayer_mobile/operations/data_get.dart';
@@ -272,10 +271,10 @@ class _IndexContentState extends State<IndexContent> {
                                       cancelText: "cancel".tr,
                                       child: StatefulBuilder(
                                         builder: (BuildContext context, StateSetter setState) {
-                                          return FTextField(
-                                            control: .managed(controller: controller), 
+                                          return TextField(
+                                            controller: controller,
                                             autofocus: true,
-                                            hint: 'playlistName'.tr,
+                                            decoration: InputDecoration(hintText: 'playlistName'.tr),
                                           );
                                         }
                                       ),

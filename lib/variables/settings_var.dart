@@ -1,7 +1,6 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
-import 'package:forui/forui.dart';
 import 'package:get/get.dart';
 import 'package:netplayer_mobile/variables/dialog_var.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -146,27 +145,6 @@ class SettingsVar extends GetxController{
     };
   }
 
-  FColors get foruiColors {
-    final dark = darkMode.value;
-    switch (themeColor.value) {
-      case 'red':
-        return dark ? FThemes.red.dark.colors : FThemes.red.light.colors;
-      case 'orange':
-        return dark ? FThemes.orange.dark.colors : FThemes.orange.light.colors;
-      case 'green':
-        return dark ? FThemes.green.dark.colors : FThemes.green.light.colors;
-      case 'blue':
-        return dark ? FThemes.blue.dark.colors : FThemes.blue.light.colors;
-      case 'yellow':
-        return dark ? FThemes.yellow.dark.colors : FThemes.yellow.light.colors;
-      case 'violet':
-        return dark ? FThemes.violet.dark.colors : FThemes.violet.light.colors;
-      case 'zinc':
-      default:
-        return dark ? FThemes.zinc.dark.colors : FThemes.zinc.light.colors;
-    }
-  }
-
   void autoDarkMode(bool dark){
     if(autoDark.value){
       darkMode.value=dark;
@@ -210,16 +188,15 @@ class SettingsVar extends GetxController{
     Get.find<DialogVar>().showOkDialogRaw(
       context: context, 
       title: 'language'.tr, 
-      child: FSelect<int>.rich(
-        control: .managed(initial: supportedLocales.indexWhere((item)=>item.locale==lang.value.locale), onChange: (value){
-          if(value!=null){
-            changeLanguage(value);
-          }
-        }), format: (s)=>supportedLocales[s].name,
-        autoHide: true,
-        children: List.generate(supportedLocales.length, (int index)=> FSelectItem(
-          title:  Text(supportedLocales[index].name),
-          value: index,
+      child: DropdownButtonFormField<int>(
+        borderRadius: BorderRadius.circular(10),
+        isExpanded: true,
+        initialValue: supportedLocales.indexWhere((item)=>item.locale==lang.value.locale),
+        onChanged: (value) {
+          if (value != null) changeLanguage(value);
+        },
+        items: List.generate(supportedLocales.length, (index)=> DropdownMenuItem(
+          value: index, child: Text(supportedLocales[index].name),
         )),
       )
     );

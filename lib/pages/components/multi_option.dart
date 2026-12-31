@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:forui/forui.dart';
+import 'package:netplayer_mobile/pages/components/playlist_sheet.dart';
 import 'package:get/get.dart';
 import 'package:netplayer_mobile/operations/operations.dart';
 import 'package:netplayer_mobile/variables/dialog_var.dart';
@@ -65,40 +65,10 @@ class _MultiOptionState extends State<MultiOption> {
       if(l.playList.isEmpty && context.mounted){
         d.showOkDialog(context: context, title: "cantAddToPlaylist".tr, content: "noPlaylist".tr);
       }else if(s.selectList.isNotEmpty && context.mounted){
-        String selectedId = l.playList[0]['id'];
-        await d.showOkCancelDialogRaw(
-          context: context,
-          title: "addToPlaylist".tr,
-          okText: "add".tr,
-          child: StatefulBuilder(
-            builder: (context, setState) {
-              return FSelect<String>.rich(
-                control: .managed(initial: selectedId, onChange: (val) {
-                  if(val!=null){
-                    setState(() {
-                      selectedId = val;
-                    });
-                  }
-                }), autoHide: true,
-                format: (String id) {
-                  final item = l.playList.firstWhere(
-                    (e) => e['id'] == id,
-                  );
-                  return item['name'];
-                },
-                children: List.generate(l.playList.length, (index) {
-                  return FSelectItem<String>(
-                    title: Text(l.playList[index]['name']),
-                    value: l.playList[index]['id'],
-                  );
-                }),
-              );
-            },
-          ),
-          okHandler: () async {
-            await Operations().multiAddToList(s.selectList, selectedId, context);
-          },
-        );
+        final selectedId = await showPlaylistSheet(context, l.playList);
+        if (selectedId != null && context.mounted) {
+          await Operations().multiAddToList(s.selectList, selectedId, context);
+        }
       }
       s.selectMode.value = false;
     }else if(req=="download"){

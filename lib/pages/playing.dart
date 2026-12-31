@@ -1,6 +1,6 @@
 import 'package:clipboard/clipboard.dart';
 import 'package:flutter/material.dart';
-import 'package:forui/forui.dart';
+import 'package:netplayer_mobile/pages/components/playlist_sheet.dart';
 import 'package:get/get.dart';
 import 'package:netplayer_mobile/operations/data_get.dart';
 import 'package:netplayer_mobile/operations/operations.dart';
@@ -611,40 +611,11 @@ class _PlayingState extends State<Playing> with SingleTickerProviderStateMixin {
                                       if(p.nowPlay["id"].isEmpty){
                                         return;
                                       }
-                                      String selectedId = l.playList[0]['id'];
-                                      await d.showOkCancelDialogRaw(
-                                        context: context,
-                                        title: "addToPlaylist".tr,
-                                        okText: "add".tr,
-                                        child: StatefulBuilder(
-                                          builder: (context, setState) {
-                                            return FSelect<String>.rich(
-                                              control: .managed(initial: selectedId, onChange: (val) {
-                                                if(val!=null){
-                                                  setState(() {
-                                                    selectedId = val;
-                                                  });
-                                                }
-                                              }), autoHide: true,
-                                              format: (String id) {
-                                                final item = l.playList.firstWhere(
-                                                  (e) => e['id'] == id,
-                                                );
-                                                return item['name'];
-                                              },
-                                              children: List.generate(l.playList.length, (index) {
-                                                return FSelectItem<String>(
-                                                  title:  Text(l.playList[index]['name']),
-                                                  value: l.playList[index]['id'],
-                                                );
-                                              }),
-                                            );
-                                          },
-                                        ),
-                                        okHandler: () async {
-                                          await operations.addToList(p.nowPlay['id'], selectedId, context);
-                                        },
-                                      );
+                                      final songId = p.nowPlay['id'];
+                                      final selectedId = await showPlaylistSheet(context, l.playList);
+                                      if (selectedId != null && context.mounted) {
+                                        await operations.addToList(songId, selectedId, context);
+                                      }
                                     }else if(rlt=='album'){
                                       if(p.nowPlay["id"].isEmpty){
                                         return;

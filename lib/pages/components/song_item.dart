@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:forui/forui.dart';
+import 'package:netplayer_mobile/pages/components/playlist_sheet.dart';
 import 'package:get/get.dart';
 import 'package:netplayer_mobile/variables/download_var.dart';
 import 'package:netplayer_mobile/operations/operations.dart';
@@ -128,40 +128,11 @@ class _SongItemState extends State<SongItem> {
         return;
       }
       if(context.mounted){
-        String selectedId = l.playList[0]['id'];
-        await d.showOkCancelDialogRaw(
-          context: context,
-          title: "addToPlaylist".tr,
-          okText: "add".tr,
-          child: StatefulBuilder(
-            builder: (context, setState) {
-              return FSelect<String>.rich(
-                control: .managed(initial: selectedId, onChange: (val) {
-                  if(val!=null){
-                    setState(() {
-                      selectedId = val;
-                    });
-                  }
-                }), autoHide: true,
-                format: (String id) {
-                  final item = l.playList.firstWhere(
-                    (e) => e['id'] == id,
-                  );
-                  return item['name'];
-                },
-                children: List.generate(l.playList.length, (index) {
-                  return FSelectItem<String>(
-                    title:  Text(l.playList[index]['name']),
-                    value: l.playList[index]['id'],
-                  );
-                }),
-              );
-            },
-          ),
-          okHandler: () async {
-            await operations.addToList(widget.item["id"], selectedId, context);
-          },
-        );
+        final songId = widget.item["id"];
+        final selectedId = await showPlaylistSheet(context, l.playList);
+        if (selectedId != null && context.mounted) {
+          await operations.addToList(songId, selectedId, context);
+        }
       }
     }else if(req=="delist"){
       if(widget.from!="playlist" || widget.listId.isEmpty){

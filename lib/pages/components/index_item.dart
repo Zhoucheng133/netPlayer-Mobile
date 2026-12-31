@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:forui/forui.dart';
 import 'package:get/get.dart';
 import 'package:netplayer_mobile/operations/operations.dart';
 import 'package:netplayer_mobile/variables/dialog_var.dart';
@@ -174,9 +173,9 @@ class _PlayListItemState extends State<PlayListItem> {
           cancelText: "cancel".tr,
           child: StatefulBuilder(
             builder: (BuildContext context, StateSetter setState) {
-              return FTextField(
-                control: .managed(controller: controller), autofocus: true,
-                hint: widget.name,
+              return TextField(
+                controller: controller, autofocus: true,
+                decoration: InputDecoration(hintText: widget.name),
               );
             }
           ),
