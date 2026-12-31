@@ -224,6 +224,12 @@ const Map<String, String> zhTW = {
   'language': '語言',
 
   'add': '新增',
+  'downloading': '下載中',
+  'downloadQueued': '等待下載',
+  'downloadPaused': '已暫停',
+  'downloadFailed': '下載失敗',
+  'pauseDownload': '暫停下載',
+  'retryDownload': '重試',
   'downloaded': '已下載',
   'unselect': '取消選取',
   'download': '下載',

@@ -190,8 +190,6 @@ class _SongItemDownloadState extends State<SongItemDownload> {
           )
         );
       }
-    }else if(req=='download'){
-      downloadVar.downloadSongFromId(widget.item['id']);
     }
   }
 

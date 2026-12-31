@@ -224,6 +224,12 @@ const Map<String, String> frFR = {
   'language': 'Langue',
 
   'add': 'Ajouter',
+  'downloading': 'En cours',
+  'downloadQueued': 'En attente',
+  'downloadPaused': 'En pause',
+  'downloadFailed': 'Échec du téléchargement',
+  'pauseDownload': 'Suspendre le téléchargement',
+  'retryDownload': 'Réessayer',
   'downloaded': 'Téléchargé',
   'unselect': 'Désélectionner',
   'download': 'Télécharger',

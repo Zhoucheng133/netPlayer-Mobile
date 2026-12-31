@@ -224,6 +224,12 @@ const Map<String, String> ptPT = {
   'language': 'Idioma',
 
   'add': 'Adicionar',
+  'downloading': 'A descarregar',
+  'downloadQueued': 'Em fila',
+  'downloadPaused': 'Em pausa',
+  'downloadFailed': 'Falha na transferência',
+  'pauseDownload': 'Pausar transferência',
+  'retryDownload': 'Tentar novamente',
   'downloaded': 'Descarregado',
   'unselect': 'Desselecionar',
   'download': 'Descarregar',

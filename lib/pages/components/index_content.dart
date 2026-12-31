@@ -218,7 +218,7 @@ class _IndexContentState extends State<IndexContent> {
                                 const SizedBox(width: 10,),
                                 IndexPinItem(
                                   icon: Icons.download_rounded,
-                                  label: 'downloaded'.tr,
+                                  label: 'download'.tr,
                                   bgColor: s.themeAccentBgColor,
                                   contentColor: s.themeAccentColor,
                                   func: ()=>Get.toNamed('/download', id: 1),

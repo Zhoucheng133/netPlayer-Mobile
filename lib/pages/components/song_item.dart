@@ -55,26 +55,41 @@ class _SongItemState extends State<SongItem> {
     return false;
   }
 
-  bool downloaded(){
-    return downloadVar.downloadList.any(
-      (item) => item.id == widget.item['id'] && item.percent==100,
-    );
-  }
-
-  bool downloading(){
-    return downloadVar.downloadList.any(
-      (item) => item.id == widget.item['id'] && item.percent!=100,
-    );
-  }
-
-  String percent(){
-    int index=downloadVar.downloadList.indexWhere(
-      (item) => item.id == widget.item['id'],
-    );
-    if(index==-1){
-      return "0 %";
+  Widget downloadIndicator() {
+    final id = widget.item['id'];
+    final task = downloadVar.tasks[id];
+    if (task == null) {
+      return downloadVar.isDownloaded(id)
+          ? const Padding(
+              padding: EdgeInsets.only(right: 5),
+              child: Icon(Icons.check_circle_rounded, color: Colors.green, size: 15),
+            )
+          : const SizedBox.shrink();
     }
-    return downloadVar.downloadList[index].percent.toString()+" %";
+    return Obx(() {
+      final fraction = task.progress.value.fraction;
+      final color = s.themeAccentColor;
+      return Padding(
+        padding: const EdgeInsets.only(right: 5),
+        child: switch (task.status.value) {
+          DownloadStatus.paused => Icon(Icons.pause_circle_rounded, size: 15, color: color),
+          DownloadStatus.failed => Icon(Icons.error_outline_rounded, size: 15, color: Theme.of(context).colorScheme.error),
+          DownloadStatus.queued => Icon(Icons.schedule_rounded, size: 15, color: color),
+          DownloadStatus.downloading => Row(
+            children: [
+              SizedBox.square(
+                dimension: 12,
+                child: CircularProgressIndicator(strokeWidth: 1.5, color: color, value: fraction),
+              ),
+              if (fraction != null) Text(
+                ' ${(fraction * 100).floor()}%',
+                style: TextStyle(fontSize: 12, color: color),
+              ),
+            ],
+          ),
+        },
+      );
+    });
   }
 
   Future<void> showSongMenu(BuildContext context) async {
@@ -87,7 +102,7 @@ class _SongItemState extends State<SongItem> {
         ActionItem(name: "showAlbum".tr, key: "album", icon: Icons.album_rounded),
         ActionItem(name: "showArtist".tr, key: "artist", icon: Icons.mic_rounded),
         if(widget.from=="playlist") ActionItem(name: "removeFromPlaylist".tr, key: "delist", icon: Icons.playlist_remove_rounded, ),
-        if(!downloadVar.isDownloaded(widget.item['id'])) ActionItem(name: "download".tr, key: "download", icon: Icons.download_rounded),
+        if(downloadVar.canDownload(widget.item['id'])) ActionItem(name: "download".tr, key: "download", icon: Icons.download_rounded),
         ActionItem(name: "songInfo".tr, key: "info", icon: Icons.info_rounded),
       ]
     );
@@ -325,7 +340,7 @@ class _SongItemState extends State<SongItem> {
         );
       }
     }else if(req=='download'){
-      downloadVar.downloadSongFromId(widget.item['id']);
+      downloadVar.downloadSong(widget.item);
     }
   }
 
@@ -336,10 +351,10 @@ class _SongItemState extends State<SongItem> {
       child: InkWell(
         onTap: (){
           if(s.selectMode.value){
-            if(s.selectList.contains(widget.item['id'])){
+            if(s.selectList.containsKey(widget.item['id'])){
               s.selectList.remove(widget.item['id']);
             }else{
-              s.selectList.add(widget.item['id']);
+              s.selectList[widget.item['id']] = widget.item;
             }
           }else{
             PlayerControl().playSong(context, widget.item['id'], widget.item['title'], widget.item['artist'], widget.from, widget.item['duration']??0, widget.listId, widget.index, widget.ls, widget.item['album']);
@@ -347,7 +362,7 @@ class _SongItemState extends State<SongItem> {
         },
         onLongPress: (){
           s.selectMode.value = true;
-          s.selectList.add(widget.item['id']);
+          s.selectList[widget.item['id']] = widget.item;
         },
         child: SizedBox(
           height: 60,
@@ -361,10 +376,10 @@ class _SongItemState extends State<SongItem> {
                   child: Center(
                     child: Obx(()=>
                       s.selectMode.value ? Checkbox(
-                        value: s.selectList.contains(widget.item['id']), 
+                        value: s.selectList.containsKey(widget.item['id']),
                         onChanged: (val){
                           if(val==true){
-                            s.selectList.add(widget.item['id']);
+                            s.selectList[widget.item['id']] = widget.item;
                           }else{
                             s.selectList.remove(widget.item['id']);
                           }
@@ -403,38 +418,7 @@ class _SongItemState extends State<SongItem> {
                                 size: 15,
                               ),
                             ) : Container(),
-                            downloaded() ? const Padding(
-                              padding: EdgeInsets.only(right: 5),
-                              child: Icon(
-                                Icons.check_circle_rounded,
-                                color: Colors.green,
-                                size: 15,
-                              ),
-                            ) : downloading() ? Padding(
-                              padding: EdgeInsets.only(right: 5),
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                children: [
-                                  SizedBox(
-                                    width: 10,
-                                    height: 10,
-                                    child: CircularProgressIndicator(
-                                      strokeWidth: 1,
-                                      color: s.themeAccentColor,
-                                    ),
-                                  ),
-                                  const SizedBox(width: 5,),
-                                  Text(
-                                    percent(),
-                                    style: TextStyle(
-                                      fontSize: 12,
-                                      color: s.themeAccentColor
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ) : Container(),
+                            downloadIndicator(),
                             Expanded(
                               child: Text(
                                 widget.item['artist'],

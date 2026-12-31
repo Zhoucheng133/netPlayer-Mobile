@@ -224,6 +224,12 @@ const Map<String, String> deDE = {
   'language': 'Sprache',
 
   'add': 'Hinzufügen',
+  'downloading': 'Laufende Downloads',
+  'downloadQueued': 'In Warteschlange',
+  'downloadPaused': 'Pausiert',
+  'downloadFailed': 'Download fehlgeschlagen',
+  'pauseDownload': 'Download pausieren',
+  'retryDownload': 'Erneut versuchen',
   'downloaded': 'Heruntergeladen',
   'unselect': 'Auswahl aufheben',
   'download': 'Herunterladen',

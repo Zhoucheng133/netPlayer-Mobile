@@ -224,6 +224,12 @@ const Map<String, String> esES = {
   'language': 'Idioma',
 
   'add': 'Añadir',
+  'downloading': 'Descargando',
+  'downloadQueued': 'En cola',
+  'downloadPaused': 'En pausa',
+  'downloadFailed': 'Error de descarga',
+  'pauseDownload': 'Pausar descarga',
+  'retryDownload': 'Reintentar',
   'downloaded': 'Descargado',
   'unselect': 'Deseleccionar',
   'download': 'Descargar',

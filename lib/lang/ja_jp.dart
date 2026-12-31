@@ -224,6 +224,12 @@ const Map<String, String> jaJP = {
   'language': '言語',
 
   'add': '追加',
+  'downloading': 'ダウンロード中',
+  'downloadQueued': '待機中',
+  'downloadPaused': '一時停止中',
+  'downloadFailed': 'ダウンロード失敗',
+  'pauseDownload': 'ダウンロードを一時停止',
+  'retryDownload': '再試行',
   'downloaded': 'ダウンロード済み',
   'unselect': '選択解除',
   'download': 'ダウンロード',

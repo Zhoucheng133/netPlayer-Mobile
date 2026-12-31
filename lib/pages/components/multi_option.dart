@@ -44,9 +44,10 @@ class _MultiOptionState extends State<MultiOption> {
         okText: 'delete'.tr
       );
       if(confirm){
-        for(var element in widget.target) {
+        for(final element in widget.target.toList()) {
           await downloadVar.delete(element);
         }
+        widget.target.clear();
         s.selectMode.value=false;
       }
     }
@@ -67,14 +68,16 @@ class _MultiOptionState extends State<MultiOption> {
       }else if(s.selectList.isNotEmpty && context.mounted){
         final selectedId = await showPlaylistSheet(context, l.playList);
         if (selectedId != null && context.mounted) {
-          await Operations().multiAddToList(s.selectList, selectedId, context);
+          await Operations().multiAddToList(s.selectList.keys.toList(), selectedId, context);
         }
       }
+      s.selectList.clear();
       s.selectMode.value = false;
     }else if(req=="download"){
-      for (var element in s.selectList) {
-        downloadVar.downloadSongFromId(element);
+      for (final song in s.selectList.values) {
+        downloadVar.downloadSong(song);
       }
+      s.selectList.clear();
       s.selectMode.value = false;
     }
   }

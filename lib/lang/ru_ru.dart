@@ -224,6 +224,12 @@ const Map<String, String> ruRU = {
   'language': 'Язык',
 
   'add': 'Добавить',
+  'downloading': 'Загружаются',
+  'downloadQueued': 'В очереди',
+  'downloadPaused': 'Приостановлено',
+  'downloadFailed': 'Ошибка загрузки',
+  'pauseDownload': 'Приостановить загрузку',
+  'retryDownload': 'Повторить',
   'downloaded': 'Загружено',
   'unselect': 'Снять выбор',
   'download': 'Скачать',

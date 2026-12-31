@@ -92,7 +92,7 @@ class SettingsVar extends GetxController{
   RxString themeColor='blue'.obs;
 
   RxBool selectMode=false.obs;
-  RxList<String> selectList=RxList<String>([]);
+  final selectList = <String, Map>{}.obs;
 
   void initDark(bool? auto, bool? mode, {String? theme}){
     autoDark.value=auto??true;

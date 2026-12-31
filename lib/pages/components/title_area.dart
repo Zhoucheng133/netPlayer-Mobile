@@ -14,8 +14,9 @@ class TitleArea extends StatefulWidget {
   final VoidCallback? titleOnTap;
   final VoidCallback? subtitleOnTap;
   final bool showLoved;
+  final List<Widget> actions;
 
-  const TitleArea({super.key, required this.title, required this.subtitle, this.showWarning, this.titleOnTap, this.subtitleOnTap, this.showLoved=false});
+  const TitleArea({super.key, required this.title, required this.subtitle, this.showWarning, this.titleOnTap, this.subtitleOnTap, this.showLoved=false, this.actions=const []});
 
   @override
   State<TitleArea> createState() => _TitleAreaState();
@@ -28,6 +29,17 @@ class _TitleAreaState extends State<TitleArea> {
 
   @override
   Widget build(BuildContext context) {
+    final title = GestureDetector(
+      onTap: widget.titleOnTap,
+      child: AutoSizeText(
+        widget.title,
+        maxFontSize: 35,
+        minFontSize: 25,
+        style: const TextStyle(fontWeight: FontWeight.w300, fontSize: 35),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+      ),
+    );
     return Obx(()=>
       Container(
         width: double.infinity,
@@ -41,19 +53,12 @@ class _TitleAreaState extends State<TitleArea> {
             children: [
               SizedBox(
                 height: 50,
-                child: GestureDetector(
-                  onTap: widget.titleOnTap,
-                  child: AutoSizeText(
-                    widget.title,
-                    maxFontSize: 35,
-                    minFontSize: 25,
-                    style: TextStyle(
-                      fontWeight: FontWeight.w300,
-                      fontSize: 35
-                    ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
+                child: widget.actions.isEmpty ? title : Row(
+                  children: [
+                    Flexible(child: title),
+                    const SizedBox(width: 10),
+                    ...widget.actions,
+                  ],
                 ),
               ),
               const SizedBox(height: 20,),

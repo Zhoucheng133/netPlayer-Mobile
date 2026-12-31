@@ -224,6 +224,12 @@ const Map<String, String> zhCN={
   'language': '语言',
 
   'add': '添加',
+  'downloading': '下载中',
+  'downloadQueued': '等待下载',
+  'downloadPaused': '已暂停',
+  'downloadFailed': '下载失败',
+  'pauseDownload': '暂停下载',
+  'retryDownload': '重试',
   'downloaded': '已下载',
   'unselect': '取消选择',
   'download': '下载',

@@ -224,6 +224,12 @@ const Map<String, String> enUS = {
   'language': 'Language',
 
   'add': 'Add',
+  'downloading': 'Downloading',
+  'downloadQueued': 'Queued',
+  'downloadPaused': 'Paused',
+  'downloadFailed': 'Download failed',
+  'pauseDownload': 'Pause download',
+  'retryDownload': 'Retry',
   'downloaded': 'Downloaded',
   'unselect': 'Unselect',
   'download': 'Download',

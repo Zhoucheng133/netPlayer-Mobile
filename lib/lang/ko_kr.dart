@@ -224,6 +224,12 @@ const Map<String, String> koKR = {
   'language': '언어',
 
   'add': '추가',
+  'downloading': '다운로드 중',
+  'downloadQueued': '대기 중',
+  'downloadPaused': '일시 정지됨',
+  'downloadFailed': '다운로드 실패',
+  'pauseDownload': '다운로드 일시 정지',
+  'retryDownload': '다시 시도',
   'downloaded': '다운로드됨',
   'unselect': '선택 해제',
   'download': '다운로드',

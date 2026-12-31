@@ -577,7 +577,7 @@ class _PlayingState extends State<Playing> with SingleTickerProviderStateMixin {
                                       ActionItem(name: 'addTo...'.tr, key: 'add', icon: Icons.playlist_add_rounded),
                                       if((s.enableLyric.value && store) || !store) ActionItem(name: showlyric ? 'hideLyric'.tr : 'showLyric'.tr, key: 'lyric', icon: Icons.lyrics_rounded),
                                       ActionItem(name: 'lyricFontSize'.tr, key: 'font', icon: Icons.text_fields_rounded),
-                                      if(p.nowPlay['playFrom']!='download' && !downloadVar.isDownloaded(p.nowPlay['id'])) ActionItem(name: 'download'.tr, key: 'download', icon: Icons.download_rounded),
+                                      if(p.nowPlay['playFrom']!='download' && downloadVar.canDownload(p.nowPlay['id'])) ActionItem(name: 'download'.tr, key: 'download', icon: Icons.download_rounded),
                                       ActionItem(name: 'songInfo'.tr, key: 'info', icon: Icons.info_rounded),
                                     ]
                                   );
@@ -815,7 +815,7 @@ class _PlayingState extends State<Playing> with SingleTickerProviderStateMixin {
                                         builder: (BuildContext context)=>const PlayQueue()
                                       );
                                     }else if(rlt=='download'){
-                                      downloadVar.downloadSongFromId(p.nowPlay['id']);
+                                      downloadVar.downloadSong(p.nowPlay);
                                     }
                                   }
                                 }, 

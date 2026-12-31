@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:get/get.dart';
 import 'package:netplayer_mobile/operations/requests.dart';
+import 'package:netplayer_mobile/variables/download_var.dart';
 import 'package:netplayer_mobile/variables/player_var.dart';
 import 'package:netplayer_mobile/variables/user_var.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -51,6 +52,7 @@ class Account{
   Future<void> logout() async {
     // stop() clears nowPlay before the UI loses the cover art URL.
     await p.handler.stop();
+    if (Get.isRegistered<DownloadVar>()) Get.find<DownloadVar>().cancelAll();
     u.salt.value='';
     u.token.value='';
     u.username.value='';
