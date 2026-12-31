@@ -124,14 +124,10 @@ class SettingsVar extends GetxController{
     if (darkMode.value) {
       return switch (themeColor.value) {
         'zinc' => const Color(0xFFD4D4D8),
-        'yellow' => const Color(0xFFFDE68A),
         _ => Color.lerp(base, Colors.white, 0.25)!,
       };
     }
-    return switch (themeColor.value) {
-      'yellow' => const Color(0xFFB45309),
-      _ => base,
-    };
+    return base;
   }
 
   Color get themeAccentBgColor {
