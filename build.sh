@@ -8,7 +8,7 @@ if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[a-zA-Z0-9.-]+)?$ ]]; then
   exit 1
 fi
 
-flutter build apk --release --split-per-abi --build-number=5
+flutter build apk --release --split-per-abi
 
 source_dir="build/app/outputs/flutter-apk"
 output_dir="build/releases/v$version"
